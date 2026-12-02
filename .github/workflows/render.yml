@@ -1,0 +1,87 @@
+# Render video bằng Remotion trên máy của GitHub (không cần máy cá nhân).
+# MP4 được đưa lên Artifacts của lần chạy, KHÔNG commit vào repo.
+name: Render
+run-name: "Render ${{ inputs.mode }} · ${{ inputs.video_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: ID video
+        required: true
+        type: string
+      mode:
+        description: "preview = 720×1280 để duyệt · final = 1080×1920 để đăng"
+        required: true
+        type: choice
+        default: preview
+        options: [preview, final]
+      allow_mock_voice:
+        description: "Final: cho phép giọng MOCK (im lặng) — chỉ để thử quy trình"
+        required: false
+        type: boolean
+        default: false
+      allow_placeholders:
+        description: "Final: cho phép footage giữ chỗ — chỉ để thử quy trình"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ inputs.video_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VIDEO_ID: ${{ inputs.video_id }}
+      MODE: ${{ inputs.mode }}
+      FPT_API_KEY: ${{ secrets.FPT_API_KEY }}
+      VIETTEL_TTS_TOKEN: ${{ secrets.VIETTEL_TTS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cài FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+      - name: Cài trình duyệt cho Remotion
+        run: npx remotion browser ensure
+      - name: Render + QC
+        shell: bash
+        run: |
+          set -euo pipefail
+          FLAGS=()
+          if [ "${{ inputs.allow_mock_voice }}" = "true" ]; then FLAGS+=(--allow-mock-voice); fi
+          if [ "${{ inputs.allow_placeholders }}" = "true" ]; then FLAGS+=(--allow-placeholders); fi
+          npm run -s ngam -- render "$VIDEO_ID" --mode "$MODE" "${FLAGS[@]}"
+      - name: Tải video lên Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video_id }}-${{ inputs.mode }}-${{ github.run_id }}
+          path: |
+            out/*.mp4
+            reports/qc/${{ inputs.video_id }}.${{ inputs.mode }}.qc.*
+          if-no-files-found: warn
+          retention-days: ${{ inputs.mode == 'final' && 30 || 14 }}
+      - name: Commit timeline, giọng đọc, báo cáo QC
+        if: always()
+        shell: bash
+        run: |
+          npm run -s ngam -- index || true
+          git config user.name "ngam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Giọng mock (*.mock.mp3) bị .gitignore loại; chỉ giọng thật được lưu lại.
+          git add production public/voice reports/qc || true
+          if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
+          git commit -m "render: ${MODE} ${VIDEO_ID} (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

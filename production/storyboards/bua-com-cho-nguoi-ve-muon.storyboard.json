@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "video_id": "bua-com-cho-nguoi-ve-muon",
+  "title": "Bữa cơm chờ một người về muộn",
+  "source_post": "content/posts/2026-12-05_bai-viet_bua-com-cho-nguoi-ve-muon.md",
+  "pillar": null,
+  "voice": {
+    "provider": "fpt",
+    "voice": "banmai",
+    "speed": 0
+  },
+  "music": {
+    "track": "ambient-pad-01"
+  },
+  "grade": {
+    "preset": "warm-muted",
+    "grain": 0.05,
+    "vignette": 0.42
+  },
+  "outro": {
+    "duration_seconds": 4.5,
+    "message": "Hiểu chuyện đời – Hiểu chuyện mình – Sống tốt hơn.",
+    "tagline": "Đọc để suy ngẫm. Hiểu để trưởng thành. Sống để yêu thương."
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "order": 1,
+      "estimated_duration_seconds": 5.8,
+      "narration": "Có những tối, mâm cơm dọn sẵn từ lâu mà chưa ai động đũa.",
+      "subtitle": null,
+      "visual": {
+        "description": "Gian bếp nhỏ, nồi cơm bốc hơi dưới ánh đèn vàng, bàn tay người mẹ dọn mâm",
+        "search_query": "family dinner table warm light home cooking",
+        "mood": "ấm áp"
+      },
+      "camera": "push-in",
+      "transition": "cut",
+      "asset": {
+        "asset_id": "s01-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s01.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s02",
+      "order": 2,
+      "estimated_duration_seconds": 5.9,
+      "narration": "Người ngồi chờ không gọi, không trách. Chỉ lặng lẽ nhìn ra cửa.",
+      "subtitle": null,
+      "visual": {
+        "description": "Người phụ nữ trung niên ngồi bên mâm cơm, khẽ nhìn ra cửa, ánh đèn vàng",
+        "search_query": "woman waiting at dinner table looking at door",
+        "mood": "mong ngóng"
+      },
+      "camera": "pan-right",
+      "transition": "crossfade",
+      "asset": {
+        "asset_id": "s02-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s02.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s03",
+      "order": 3,
+      "estimated_duration_seconds": 6.9,
+      "narration": "Hồi trẻ, mình thấy cảnh ấy thật phiền. Về muộn một chút thì có sao đâu.",
+      "subtitle": null,
+      "visual": {
+        "description": "Người trẻ ngồi một mình ở quán, nhìn điện thoại, hờ hững",
+        "search_query": "young person alone cafe looking at phone night",
+        "mood": "vô tâm"
+      },
+      "camera": "parallax",
+      "transition": "crossfade",
+      "asset": {
+        "asset_id": "s03-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s03.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s04",
+      "order": 4,
+      "estimated_duration_seconds": 8.8,
+      "narration": "Đến khi có một mái nhà, có người để chờ, mình mới hiểu. Người ta chờ đâu phải vì bữa cơm.",
+      "subtitle": null,
+      "visual": {
+        "description": "Ô cửa sổ sáng đèn của một căn nhà nhỏ lúc tối",
+        "search_query": "house window light at night cozy",
+        "mood": "ấm cúng"
+      },
+      "camera": "pull-out",
+      "transition": "crossfade",
+      "asset": {
+        "asset_id": "s04-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s04.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s05",
+      "order": 5,
+      "estimated_duration_seconds": 5.6,
+      "narration": "Người ta chờ để biết người mình thương đã về tới nhà bình an.",
+      "subtitle": null,
+      "visual": {
+        "description": "Người đi làm về muộn bước trên con đường đêm, đèn đường vàng",
+        "search_query": "person walking home at night street lights",
+        "mood": "trở về"
+      },
+      "camera": "pan-left",
+      "transition": "crossfade",
+      "asset": {
+        "asset_id": "s05-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s05.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s06",
+      "order": 6,
+      "estimated_duration_seconds": 9,
+      "narration": "Không cần điều gì lớn lao. Một tin nhắn báo về muộn. Một câu \"con về rồi đây\" khi bước qua cửa.",
+      "subtitle": null,
+      "visual": {
+        "description": "Cánh cửa mở ra, bóng người bước vào nhà, ánh sáng ấm hắt ra",
+        "search_query": "door opening coming home warm light",
+        "mood": "đoàn tụ"
+      },
+      "camera": "push-in",
+      "transition": "crossfade",
+      "asset": {
+        "asset_id": "s06-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s06.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    },
+    {
+      "id": "s07",
+      "order": 7,
+      "estimated_duration_seconds": 9.2,
+      "narration": "Có người chờ mình về ăn cơm là một loại hạnh phúc. Đừng để sự bận rộn làm mình quên trân trọng điều đó.",
+      "subtitle": null,
+      "visual": {
+        "description": "Cả nhà quây quần bên mâm cơm, khung hình rộng, ánh sáng ấm",
+        "search_query": "family eating dinner together home",
+        "mood": "hạnh phúc"
+      },
+      "camera": "pull-out",
+      "transition": "dip-to-black",
+      "asset": {
+        "asset_id": "s07-a",
+        "path": "footage/bua-com-cho-nguoi-ve-muon/s07.placeholder.mp4",
+        "type": "video",
+        "status": "ready",
+        "source": {
+          "provider": "generated",
+          "license": "self-generated",
+          "page_url": null,
+          "author": "Ngẫm Cinematic Video Engine (FFmpeg)"
+        }
+      }
+    }
+  ]
+}

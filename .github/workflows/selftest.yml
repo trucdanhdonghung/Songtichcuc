@@ -1,0 +1,42 @@
+# Tự kiểm tra engine: render video cố định (footage giữ chỗ + giọng mock) và chạy QC.
+# Không đụng tới video sản xuất, không ghi file duyệt.
+name: Engine selftest
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Chế độ render
+        type: choice
+        default: preview
+        options: [preview, final, both]
+  pull_request:
+    paths: ['src/**', 'scripts/**', 'public/fonts/**', 'package-lock.json']
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cài FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Selftest
+        run: npm run selftest -- --mode "${{ inputs.mode || 'preview' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-selftest-${{ github.run_id }}
+          path: |
+            out/*.mp4
+            reports/selftest/
+          retention-days: 7

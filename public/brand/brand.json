@@ -1,0 +1,18 @@
+{
+  "name": "Ngẫm chuyện đời – chuyện mình",
+  "message": "Hiểu chuyện đời – Hiểu chuyện mình – Sống tốt hơn.",
+  "tagline": "Đọc để suy ngẫm. Hiểu để trưởng thành. Sống để yêu thương.",
+  "colors": {
+    "bgAsh": "#E9E7E2",
+    "bgCream": "#F3F0E8",
+    "bgGrey": "#D9D8D4",
+    "ink": "#1A1A1A",
+    "brown": "#6B5444",
+    "green": "#7FA88A"
+  },
+  "fonts": {
+    "body": "Be Vietnam Pro (SIL OFL 1.1)",
+    "script": "Dancing Script (SIL OFL 1.1)"
+  },
+  "notes": "Mã màu là gợi ý theo CLAUDE.md mục 4; chủ kênh chốt lại sau khi duyệt video mẫu. studio-backdrop.svg là nền tự vẽ, chỉ dùng trong Remotion Studio."
+}

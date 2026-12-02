@@ -1,0 +1,32 @@
+{
+  "name": "ngam-cinematic-video-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống sản xuất Facebook Reels bán tự động cho kênh Ngẫm chuyện đời – chuyện mình",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "ngam": "tsx scripts/cli.ts",
+    "ui": "tsx scripts/ui-server.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "selftest": "tsx scripts/selftest.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "lint:workflows": "actionlint .github/workflows/*.yml"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.548",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

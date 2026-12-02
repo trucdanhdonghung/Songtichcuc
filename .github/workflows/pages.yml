@@ -1,0 +1,34 @@
+# Đăng giao diện quản lý (thư mục web/) lên GitHub Pages.
+name: Giao diện web
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chép font thương hiệu cho giao diện
+        run: mkdir -p web/fonts && cp public/fonts/be-vietnam-pro-*.woff2 public/fonts/dancing-script-*.woff2 web/fonts/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

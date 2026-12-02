@@ -1,0 +1,125 @@
+{
+  "video_id": "engine-selftest",
+  "mode": "preview",
+  "created_at": "2026-12-02T13:39:25.517Z",
+  "file": "out/engine-selftest.preview.mp4",
+  "passed": true,
+  "timeline_hash": "6fa49a357168fdab142c0f0d",
+  "voice_provider": "mock",
+  "mock_voice": true,
+  "placeholder_scenes": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+  ],
+  "metadata": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "duration_seconds": 58.77,
+    "bitrate_kbps": 1142,
+    "audio_mean_db": -37.6,
+    "audio_max_db": -20
+  },
+  "checks": [
+    {
+      "id": "file-exists",
+      "label": "File video tồn tại",
+      "passed": true,
+      "detail": "8.39 MB",
+      "severity": "error"
+    },
+    {
+      "id": "resolution",
+      "label": "Độ phân giải 720×1280",
+      "passed": true,
+      "detail": "720×1280",
+      "severity": "error"
+    },
+    {
+      "id": "fps",
+      "label": "FPS = 30",
+      "passed": true,
+      "detail": "30",
+      "severity": "error"
+    },
+    {
+      "id": "video-codec",
+      "label": "Codec hình H.264 (yuv420p)",
+      "passed": true,
+      "detail": "h264 yuv420p",
+      "severity": "error"
+    },
+    {
+      "id": "audio-codec",
+      "label": "Có luồng âm thanh AAC",
+      "passed": true,
+      "detail": "aac 48000 Hz",
+      "severity": "error"
+    },
+    {
+      "id": "duration",
+      "label": "Thời lượng 45–60 giây",
+      "passed": true,
+      "detail": "58.77s (timeline 58.77s)",
+      "severity": "error"
+    },
+    {
+      "id": "audio-not-silent",
+      "label": "Âm thanh không bị mất (không im lặng)",
+      "passed": true,
+      "detail": "mean -37.6 dB, max -20 dB",
+      "severity": "error"
+    },
+    {
+      "id": "no-black-frames",
+      "label": "Không có đoạn đen kéo dài (dấu hiệu thiếu footage)",
+      "passed": true,
+      "detail": "không có",
+      "severity": "error"
+    },
+    {
+      "id": "assets",
+      "label": "Không có cảnh thiếu asset / thiếu giấy phép",
+      "passed": true,
+      "detail": "7/7 cảnh đạt",
+      "severity": "error"
+    },
+    {
+      "id": "voice-files",
+      "label": "Đủ file lời đọc cho mọi cảnh",
+      "passed": true,
+      "detail": "7/7",
+      "severity": "error"
+    },
+    {
+      "id": "subtitle-safe-zone",
+      "label": "Phụ đề nằm trong vùng an toàn, tối đa 2 dòng",
+      "passed": true,
+      "detail": "18/18 cue đạt (đo pixel)",
+      "severity": "error"
+    },
+    {
+      "id": "real-voice",
+      "label": "Giọng đọc thật (không phải mock)",
+      "passed": false,
+      "detail": "đang dùng MOCK im lặng",
+      "severity": "warning"
+    },
+    {
+      "id": "real-footage",
+      "label": "Footage thật (không phải giữ chỗ)",
+      "passed": false,
+      "detail": "giữ chỗ: s01, s02, s03, s04, s05, s06, s07",
+      "severity": "warning"
+    }
+  ]
+}

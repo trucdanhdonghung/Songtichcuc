@@ -1,0 +1,15 @@
+{
+  "tracks": [
+    {
+      "id": "ambient-pad-01",
+      "file": "music/generated/ambient-pad-01.mp3",
+      "title": "Ambient pad ấm (tự tổng hợp)",
+      "mood": "trầm, ấm, suy ngẫm",
+      "license": "self-generated",
+      "source_url": null,
+      "author": "Ngẫm Cinematic Video Engine (FFmpeg aevalsrc)",
+      "generated": true,
+      "notes": "Tổng hợp bằng sóng sin trong scripts/assets/music.ts; không dùng bản ghi của ai. File được tạo lại khi build nên không commit."
+    }
+  ]
+}

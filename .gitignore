@@ -1,0 +1,16 @@
+node_modules/
+out/
+build/
+.remotion/
+*.log
+.env
+.env.*
+!.env.example
+# Footage tải về (Pexels) hoặc tự tạo khi build — không commit (tải lại theo manifest).
+# Footage của chủ kênh trong public/footage/user/ ĐƯỢC commit.
+public/footage/*
+!public/footage/user/
+public/music/generated/
+# Lời đọc mock (im lặng) — chỉ commit giọng đọc thật
+public/voice/**/*.mock.*
+.DS_Store

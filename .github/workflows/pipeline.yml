@@ -1,0 +1,113 @@
+# Các bước sản xuất nhẹ (không render): được giao diện web gọi qua workflow_dispatch.
+# Kết quả được commit lại vào repo để giao diện đọc.
+name: Pipeline
+run-name: "${{ inputs.action }} · ${{ inputs.video_id || inputs.post }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Bước cần chạy
+        required: true
+        type: choice
+        options:
+          - prepare
+          - storyboard
+          - assets-search
+          - assets-choose
+          - assets-placeholder
+          - assets-add
+          - assets-check
+          - approve-gate1
+          - approve-gate2
+          - index
+      video_id:
+        description: "ID video (vd: bua-com-cho-nguoi-ve-muon)"
+        required: false
+        type: string
+      post:
+        description: "Bài viết cho bước prepare (vd: content/posts/....md)"
+        required: false
+        type: string
+      scene:
+        description: "Cảnh (vd: s03) cho assets-choose / assets-add"
+        required: false
+        type: string
+      value:
+        description: "assets-choose: provider_id · assets-add: đường dẫn file trong repo · approve-gate2: ID lần render preview"
+        required: false
+        type: string
+      license:
+        description: "assets-add: owned | licensed | cc0 | public-domain"
+        required: false
+        type: string
+      author:
+        description: "assets-add: tác giả / chủ sở hữu"
+        required: false
+        type: string
+      note:
+        description: "Ghi chú (duyệt) hoặc bằng chứng giấy phép (assets-add)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ngam-repo-writes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ACTION: ${{ inputs.action }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      POST: ${{ inputs.post }}
+      SCENE: ${{ inputs.scene }}
+      VALUE: ${{ inputs.value }}
+      LICENSE: ${{ inputs.license }}
+      AUTHOR: ${{ inputs.author }}
+      NOTE: ${{ inputs.note }}
+      APPROVER: ${{ github.actor }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cài FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+      - name: Chạy bước ${{ inputs.action }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngam() { npm run -s ngam -- "$@"; }
+          case "$ACTION" in
+            prepare)            ngam prepare "$POST" ${VIDEO_ID:+--id "$VIDEO_ID"} ;;
+            storyboard)         ngam storyboard "$VIDEO_ID" ;;
+            assets-search)      ngam assets:search "$VIDEO_ID" ;;
+            assets-choose)      ngam assets:choose "$VIDEO_ID" "$SCENE" "$VALUE" ;;
+            assets-placeholder) ngam assets:placeholder "$VIDEO_ID" ;;
+            assets-add)         ngam assets:add "$VIDEO_ID" "$SCENE" "$VALUE" --license "$LICENSE" ${AUTHOR:+--author "$AUTHOR"} ${NOTE:+--notes "$NOTE"} ;;
+            assets-check)       ngam assets:check "$VIDEO_ID" ;;
+            # Người bấm nút duyệt trên giao diện = tài khoản GitHub kích hoạt workflow này.
+            approve-gate1)      ngam approve "$VIDEO_ID" --gate 1 --by "$APPROVER" ${NOTE:+--note "$NOTE"} ;;
+            approve-gate2)      ngam approve "$VIDEO_ID" --gate 2 --by "$APPROVER" ${NOTE:+--note "$NOTE"} ${VALUE:+--run "$VALUE"} ;;
+            index)              true ;;
+            *) echo "Bước không hợp lệ: $ACTION"; exit 1 ;;
+          esac
+          ngam index
+      - name: Commit kết quả
+        shell: bash
+        run: |
+          git config user.name "ngam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production content/approved public/footage/user reports || true
+          if git diff --cached --quiet; then echo "Không có thay đổi."; exit 0; fi
+          git commit -m "pipeline: ${ACTION} ${VIDEO_ID:-$POST}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

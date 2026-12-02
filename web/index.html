@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ngẫm Reels — Bàn sản xuất</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-script">Ngẫm chuyện đời – chuyện mình</span>
+      <span class="brand-sub">Bàn sản xuất Reels</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="repo-label" class="muted"></span>
+      <button id="btn-refresh" class="ghost" title="Tải lại dữ liệu">↻ Tải lại</button>
+      <button id="btn-settings" class="ghost">⚙ Kết nối</button>
+    </div>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>Video</h2>
+        <ul id="video-list" class="list"></ul>
+      </section>
+      <section>
+        <h2>Bài viết</h2>
+        <p class="hint">Chọn một bài để tạo video mới.</p>
+        <ul id="post-list" class="list"></ul>
+      </section>
+      <section>
+        <h2>Hoạt động <span id="activity-spinner" class="spinner" hidden></span></h2>
+        <ul id="activity" class="list small"></ul>
+      </section>
+    </aside>
+
+    <section id="detail" class="detail">
+      <div class="empty">
+        <p>Chọn một video ở cột trái, hoặc tạo video mới từ một bài viết.</p>
+        <p class="muted">Lần đầu dùng: bấm <b>⚙ Kết nối</b> để nhập repository và token GitHub.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Kết nối GitHub</h2>
+      <label>Chủ repo (owner)<input name="owner" required placeholder="ten-tai-khoan" /></label>
+      <label>Tên repo<input name="repo" required placeholder="ngam-video-engine" /></label>
+      <label>Nhánh<input name="branch" required value="main" /></label>
+      <label>Fine-grained token
+        <input name="token" type="password" required autocomplete="off" placeholder="github_pat_…" />
+      </label>
+      <p class="hint">
+        Token chỉ lưu trong trình duyệt này (localStorage), không gửi đi đâu ngoài api.github.com.
+        Tạo token tại GitHub → Settings → Developer settings → Fine-grained tokens, chỉ cho repo này,
+        quyền <b>Contents: Read and write</b> và <b>Actions: Read and write</b>.
+        Đừng dùng giao diện này trên máy dùng chung.
+      </p>
+      <div class="row">
+        <button type="button" id="btn-test">Kiểm tra kết nối</button>
+        <button type="button" id="btn-forget" class="ghost danger">Xóa token</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="ghost">Đóng</button>
+        <button id="btn-save" value="save" class="primary">Lưu</button>
+      </div>
+      <p id="settings-status" class="muted"></p>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <div id="confirm-body"></div>
+      <div class="row">
+        <span class="spacer"></span>
+        <button value="no" class="ghost">Hủy</button>
+        <button value="yes" class="primary">Đồng ý</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

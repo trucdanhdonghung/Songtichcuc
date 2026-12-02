@@ -1,0 +1,46 @@
+{
+  "generated_by": "npm run ngam -- index",
+  "posts": [
+    "content/posts/2026-12-05_bai-viet_bua-com-cho-nguoi-ve-muon.md"
+  ],
+  "videos": [
+    {
+      "id": "bua-com-cho-nguoi-ve-muon",
+      "title": "Bữa cơm chờ một người về muộn",
+      "post": "content/posts/2026-12-05_bai-viet_bua-com-cho-nguoi-ve-muon.md",
+      "stage": "Chờ GATE 1",
+      "next_step": "Duyệt lời đọc + storyboard + asset (GATE 1)",
+      "scenes": 7,
+      "narration_seconds_estimate": 47.1,
+      "video_seconds_estimate": 58.1,
+      "narration_syllables": 124,
+      "gate1": "missing",
+      "gate2": "missing",
+      "approved_by": {
+        "gate1": null,
+        "gate2": null
+      },
+      "assets": {
+        "total": 7,
+        "ready": 7,
+        "placeholder": 7,
+        "pending": 0
+      },
+      "voice": null,
+      "timeline_seconds": null,
+      "qc": {
+        "preview": null,
+        "final": null
+      },
+      "files": {
+        "narration": "production/scripts/bua-com-cho-nguoi-ve-muon.narration.md",
+        "storyboard": "production/storyboards/bua-com-cho-nguoi-ve-muon.storyboard.json",
+        "manifest": "production/manifests/bua-com-cho-nguoi-ve-muon.asset-manifest.json",
+        "timeline": "production/timelines/bua-com-cho-nguoi-ve-muon.timeline.json",
+        "approval": "content/approved/bua-com-cho-nguoi-ve-muon.approval.json",
+        "qc_preview": "reports/qc/bua-com-cho-nguoi-ve-muon.preview.qc.md",
+        "qc_final": "reports/qc/bua-com-cho-nguoi-ve-muon.final.qc.md"
+      }
+    }
+  ]
+}

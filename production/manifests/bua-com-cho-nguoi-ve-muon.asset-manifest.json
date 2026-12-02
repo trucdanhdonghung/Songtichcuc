@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "video_id": "bua-com-cho-nguoi-ve-muon",
+  "assets": [
+    {
+      "id": "s01-a",
+      "scene_id": "s01",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s01.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:16:52.088Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "df8afa8fca6dbc70f5118187e0d8ca24aef545dd81b303255c72ae71cf8ac333",
+        "bytes": 5749721,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.420Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s02-a",
+      "scene_id": "s02",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s02.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:16:59.057Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "9983102478582556817edc8c4e7846b150991f648039d33253d27da4da5300ac",
+        "bytes": 5411177,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.489Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s03-a",
+      "scene_id": "s03",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s03.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:17:05.883Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "cba85ca4fe18f249933e05f24a245bf9a95033756ab17edc5d1d35d6e5d7ee56",
+        "bytes": 5205697,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.550Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s04-a",
+      "scene_id": "s04",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s04.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:17:12.903Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "6892da0df9ef7ec7af1fe22f4ccca00711c1d0281b57a4b5ee5ebf43588cbda2",
+        "bytes": 5325765,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.611Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s05-a",
+      "scene_id": "s05",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s05.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:17:19.706Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "444a9d4920b05eee8afc8f7a71af7555075e0c5728d52e63f4c7d0e9ee491b28",
+        "bytes": 4751475,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.698Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s06-a",
+      "scene_id": "s06",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s06.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:17:26.647Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "4c69a48f8bf2376fc6b59298598a48f73b5487a360881a1edfa31f49bdf17d99",
+        "bytes": 5007812,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.760Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    },
+    {
+      "id": "s07-a",
+      "scene_id": "s07",
+      "type": "video",
+      "status": "ready",
+      "path": "footage/bua-com-cho-nguoi-ve-muon/s07.placeholder.mp4",
+      "trim_start_seconds": 0,
+      "source": {
+        "provider": "generated",
+        "license": "self-generated",
+        "page_url": null,
+        "download_url": null,
+        "author": "Ngẫm Cinematic Video Engine (FFmpeg)",
+        "author_url": null,
+        "license_url": null,
+        "retrieved_at": "2026-12-02T13:17:33.373Z",
+        "notes": "Footage giữ chỗ tự tạo, không phải cảnh quay thật. Thay bằng footage Pexels hoặc của bạn trước khi đăng."
+      },
+      "file": {
+        "sha256": "8f618aaec2916ffef71d3926220bcfd09c875a77960a47ea56c3d1ed2cfc3c29",
+        "bytes": 4986991,
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 14,
+        "codec": "h264",
+        "fps": 30
+      },
+      "checks": {
+        "checked_at": "2026-12-02T13:18:47.828Z",
+        "ok": true,
+        "problems": []
+      },
+      "candidates": []
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+# Ngẫm Cinematic Video Engine
+
+Hệ thống sản xuất **Facebook Reels bán tự động** cho kênh **Ngẫm chuyện đời – chuyện mình**.
+
+> Hiểu chuyện đời – Hiểu chuyện mình – Sống tốt hơn.
+
+Từ một bài viết Markdown, hệ thống tạo lời đọc, storyboard, kế hoạch footage, giọng đọc tiếng Việt, rồi render video dọc **1080×1920, 30 fps, 45–60 giây, H.264 + AAC** theo phong cách *cinematic documentary* (ánh sáng tự nhiên, màu ấm trầm, film grain nhẹ, camera chậm). Mọi bước nặng chạy trên **GitHub Actions**; chủ kênh thao tác qua **giao diện web**, không cần mở terminal hay cài gì trên máy.
+
+Hai **cổng duyệt của con người** không bao giờ bị tự động vượt qua:
+
+- **GATE 1**: duyệt lời đọc, storyboard và kế hoạch asset (kèm giấy phép).
+- **GATE 2**: xem video preview rồi mới cho render bản final.
+
+---
+
+## Mục lục
+
+1. [Cài đặt lần đầu (chỉ làm một lần)](#1-cài-đặt-lần-đầu-chỉ-làm-một-lần)
+2. [Tạo một video, hoàn toàn trên giao diện web](#2-tạo-một-video-hoàn-toàn-trên-giao-diện-web)
+3. [Kiến trúc](#3-kiến-trúc)
+4. [Định dạng dữ liệu (JSON)](#4-định-dạng-dữ-liệu-json)
+5. [Giọng đọc (TTS)](#5-giọng-đọc-tts)
+6. [Footage, nhạc và giấy phép](#6-footage-nhạc-và-giấy-phép)
+7. [Kiểm soát chất lượng (QC)](#7-kiểm-soát-chất-lượng-qc)
+8. [Lệnh cho người phát triển](#8-lệnh-cho-người-phát-triển)
+9. [Giới hạn hiện tại](#9-giới-hạn-hiện-tại)
+
+---
+
+## 1. Cài đặt lần đầu (chỉ làm một lần)
+
+Mọi bước làm trên trang web github.com.
+
+### 1.1. Thêm khóa API (GitHub Secrets)
+
+Vào repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Tên secret | Dùng cho | Bắt buộc? |
+|---|---|---|
+| `FPT_API_KEY` | Giọng đọc tiếng Việt thật (FPT AI Speech) | Cần cho bản **final** |
+| `PEXELS_API_KEY` | Tìm footage có giấy phép Pexels | Không (có thể dùng footage của bạn) |
+| `VIETTEL_TTS_TOKEN` | Giọng đọc Viettel AI (thử nghiệm) | Không |
+
+Chưa có khóa thì hệ thống vẫn chạy: giọng đọc dùng **MOCK** (im lặng, chỉ để xem nhịp và phụ đề), footage dùng loại **giữ chỗ** (ánh sáng trừu tượng tự tạo). Báo cáo QC luôn ghi rõ hai điều này.
+
+### 1.2. Bật giao diện web (GitHub Pages)
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. **Actions → "Giao diện web" → Run workflow**.
+3. Sau khoảng 1 phút, địa chỉ giao diện hiện trong lần chạy đó (thường là `https://<tài-khoản>.github.io/<tên-repo>/`).
+
+> Trang chỉ là HTML tĩnh. Nó không chứa dữ liệu hay khóa nào. Nếu repo riêng tư mà gói GitHub của bạn không cho dùng Pages với repo riêng tư, hãy để repo riêng tư và mở giao diện theo cách ở mục 9.
+
+### 1.3. Tạo token cho giao diện
+
+GitHub → ảnh đại diện → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
+
+- **Repository access**: *Only select repositories*, chọn đúng repo này.
+- **Permissions → Repository**: `Contents: Read and write`, `Actions: Read and write` (Metadata: Read-only được thêm tự động).
+- Đặt hạn dùng (vd 90 ngày).
+
+Mở giao diện → **⚙ Kết nối** → nhập chủ repo, tên repo, nhánh (`main`) và token → **Kiểm tra kết nối** → **Lưu**.
+Token chỉ lưu trong trình duyệt của bạn (localStorage). Không dùng giao diện trên máy dùng chung; muốn xóa token thì bấm **Xóa token**.
+
+---
+
+## 2. Tạo một video, hoàn toàn trên giao diện web
+
+| Bước | Bạn làm trên giao diện | Hệ thống làm (GitHub Actions) |
+|---|---|---|
+| 0 | Thêm bài viết vào `content/posts/` (theo mẫu CLAUDE.md 3.1, có thể nhờ Claude viết) | — |
+| 1 | Cột trái → **Bài viết** → **Tạo video** | Workflow *Pipeline · prepare*: tạo lời đọc nháp, storyboard, manifest |
+| 2 | Mở video → **1 · Lời đọc**: biên tập (mỗi đoạn = một cảnh, nên 100–135 âm tiết) → **Lưu lời đọc & cập nhật storyboard** | Dựng lại storyboard, ước lượng thời lượng |
+| 3 | **2 · Storyboard**: sửa mô tả hình ảnh, từ khóa tìm, camera, chuyển cảnh → **Lưu** | — |
+| 4 | **3 · Asset**: **Tìm footage Pexels** (bấm ảnh nhỏ để đổi lựa chọn) hoặc **Dùng footage của bạn** (tải file lên + chọn giấy phép) | Tải, kiểm tra định dạng, độ phân giải, giấy phép |
+| 5 | **4 · GATE 1** → **Duyệt GATE 1** (ghi tên tài khoản GitHub của bạn) | Ghi `content/approved/<id>.approval.json`, khóa theo mã băm nội dung |
+| 6 | **5 · Preview** → **Render preview** | Tạo giọng đọc, dựng timeline, render 720×1280, chạy QC |
+| 7 | Bấm **Mở · tải video (Artifacts)** → tải file ZIP ở cuối trang lần chạy → xem video | — |
+| 8 | **6 · GATE 2** → **Duyệt GATE 2** | Ghi duyệt, gắn với timeline đã xem |
+| 9 | **7 · Final** → **Render final** | Render 1080×1920, QC, đưa MP4 lên Artifacts (giữ 30 ngày) |
+
+Mục **Hoạt động** ở cột trái tự cập nhật mỗi 15 giây khi có workflow đang chạy. Khi mọi thứ xong, giao diện tự tải lại dữ liệu.
+
+**Sửa sau khi đã duyệt?** Nếu bạn sửa lời đọc, storyboard hay asset sau GATE 1, trạng thái chuyển thành *cần duyệt lại*, và các nút render bị khóa cho tới khi duyệt lại. Bản final chỉ được render khi timeline trùng khớp với bản preview đã duyệt ở GATE 2.
+
+**Video mẫu có sẵn:** `bua-com-cho-nguoi-ve-muon` (từ bài `content/posts/2026-12-05_bai-viet_bua-com-cho-nguoi-ve-muon.md`). Lời đọc đã được biên tập, footage hiện là loại giữ chỗ, **chưa được duyệt**. Bạn có thể dùng video này để thử toàn bộ quy trình.
+
+---
+
+## 3. Kiến trúc
+
+```
+content/posts/*.md ──prepare──▶ production/scripts/<id>.narration.md   (lời đọc: mỗi đoạn = 1 cảnh)
+                                        │ storyboard
+                                        ▼
+                  production/storyboards/<id>.storyboard.json   (cảnh, hình ảnh, camera, chuyển cảnh)
+                  production/manifests/<id>.asset-manifest.json (nguồn, giấy phép, sha256, kiểm tra)
+                                        │  ◀── GATE 1 (content/approved/<id>.approval.json)
+                     assets:fetch+check · TTS · nhạc
+                                        ▼
+                  production/timelines/<id>.timeline.json        (khung hình chính xác cho engine)
+                                        │ Remotion (CinematicReel)
+                                        ▼
+                       out/<id>.preview.mp4 ──QC──▶ reports/qc/<id>.preview.qc.{json,md}
+                                        │  ◀── GATE 2
+                       out/<id>.final.mp4   ──QC──▶ reports/qc/<id>.final.qc.{json,md}
+```
+
+| Thành phần | Vị trí |
+|---|---|
+| Composition `CinematicReel` (1080×1920, 30 fps, thời lượng lấy từ timeline) | `src/Root.tsx`, `src/compositions/CinematicReel.tsx` |
+| SceneRenderer (video/ảnh, crossfade, dip-to-black) | `src/components/SceneRenderer.tsx` |
+| CameraMotion (push-in, pull-out, pan, parallax; biên độ nhỏ, easing mềm) | `src/components/CameraMotion.tsx` |
+| ColorGrading (ấm trầm, vignette) + lớp tối mềm dưới phụ đề | `src/components/ColorGrading.tsx` |
+| FilmGrain (SVG turbulence đổi mỗi khung) | `src/components/FilmGrain.tsx` |
+| SubtitleRenderer (neo trong vùng an toàn, tối đa 2 dòng) | `src/components/SubtitleRenderer.tsx` |
+| VoiceTrack + BackgroundMusic (ducking khi có lời đọc) | `src/components/AudioTracks.tsx` |
+| BrandOutro | `src/components/BrandOutro.tsx` |
+| Token thiết kế, vùng an toàn | `src/styles/tokens.ts` |
+| Pipeline Markdown → JSON | `scripts/pipeline/` |
+| TTS adapter (FPT, Viettel, mock) | `scripts/tts/` |
+| Asset (Pexels, kiểm tra, footage của bạn, giữ chỗ, nhạc) | `scripts/assets/` |
+| Cổng duyệt (mã băm nội dung) | `scripts/gates.ts` |
+| Render + QC | `scripts/render.ts`, `scripts/qc.ts` |
+| CLI `ngam` | `scripts/cli.ts` |
+| Giao diện web (tĩnh) | `web/` |
+| Workflows | `.github/workflows/` |
+| Skill cho Claude | `.claude/skills/ngam-reels/SKILL.md` |
+
+**Workflows**
+
+| File | Khi nào chạy | Việc làm |
+|---|---|---|
+| `ci.yml` | Mỗi lần push / PR | Typecheck, unit test, kiểm tra JSON, quét secrets |
+| `pipeline.yml` | Giao diện gọi (workflow_dispatch) | prepare, storyboard, asset, duyệt gate, cập nhật index → commit |
+| `render.yml` | Giao diện gọi (chọn `video_id` + `mode`) | Render preview/final, QC, đưa MP4 lên **Artifacts** (không commit video) |
+| `selftest.yml` | PR sửa engine / chạy tay | Render video kiểm tra cố định + QC |
+| `pages.yml` | Push thay đổi trong `web/` | Đăng giao diện lên GitHub Pages |
+
+---
+
+## 4. Định dạng dữ liệu (JSON)
+
+Định nghĩa đầy đủ (zod) nằm ở `scripts/lib/schema.ts`. Lệnh `npm run ngam -- validate` (chạy trong CI) kiểm tra mọi file.
+
+**storyboard.json**: mỗi cảnh có các trường:
+
+```jsonc
+{
+  "id": "s02", "order": 2,
+  "estimated_duration_seconds": 5.4,
+  "narration": "Người ngồi chờ không gọi, không trách. Chỉ lặng lẽ nhìn ra cửa.",
+  "subtitle": null,                       // null = dùng nguyên lời đọc
+  "visual": {"description": "…", "search_query": "woman waiting at dinner table looking at door", "mood": "mong ngóng"},
+  "camera": "pan-right",                  // push-in | pull-out | pan-left | pan-right | pan-up | pan-down | parallax | static
+  "transition": "crossfade",              // cut | crossfade | dip-to-black
+  "asset": {"asset_id": "s02-a", "path": "footage/<id>/s02.mp4", "type": "video", "status": "ready",
+            "source": {"provider": "pexels", "license": "pexels-license", "page_url": "…", "author": "…"}}
+}
+```
+
+`asset` trong storyboard chỉ là bản phản chiếu. Nguồn sự thật là **asset-manifest.json**, gồm nguồn, giấy phép, link tác giả, `sha256`, độ phân giải, codec, thời lượng, kết quả kiểm tra, và danh sách ứng viên Pexels.
+
+**timeline.json** là thứ duy nhất engine đọc: số khung chính xác cho từng cảnh, lời đọc, phụ đề, nhạc, lời kết.
+
+---
+
+## 5. Giọng đọc (TTS)
+
+- Interface chung: `scripts/tts/types.ts` (`synthesize({text, voice, speed})`). Thêm nhà cung cấp mới = thêm một class.
+- **FPT AI** (`scripts/tts/fpt.ts`): gọi `POST https://api.fpt.ai/hmi/tts/v5`, chờ file mp3 bất đồng bộ, thử lại khi gặp lỗi 429/5xx, báo lỗi rõ khi gặp 401/403. Giọng mặc định `banmai`; có thể đổi `voice` (vd `leminh`, `lannhi`, `myan`…) và `speed` (-3…3) ở đầu file lời đọc.
+- **Viettel AI** (`scripts/tts/viettel.ts`): adapter **thử nghiệm**, chưa kiểm chứng với API thật. Trước khi dùng, hãy đối chiếu tài liệu Viettel và chạy `npm run ngam -- voice:test --provider viettel`.
+- **Mock** (`scripts/tts/mock.ts`): tạo file im lặng dài đúng thời lượng ước tính.
+- Giọng đọc được lưu ở `public/voice/<id>/`, có cache theo nội dung: chỉ những cảnh có lời đọc thay đổi mới gọi lại API. Giọng thật được commit để bản final dùng đúng giọng đã nghe ở preview.
+- Âm thanh được chuẩn hóa về mono 44,1 kHz, loudnorm −16 LUFS.
+
+---
+
+## 6. Footage, nhạc và giấy phép
+
+Giấy phép được chấp nhận: `pexels-license`, `owned`, `licensed` (bắt buộc ghi bằng chứng), `cc0` / `public-domain` (bắt buộc có link nguồn), `self-generated` (chỉ dành cho footage/nhạc tự tạo). Thiếu nguồn, thiếu tác giả, hoặc giấy phép lạ đều bị **chặn**.
+
+- **Pexels**: tìm qua API chính thức, ưu tiên khung dọc gần 1080 px. Tác giả và link trang được ghi đúng như API trả về. Hệ thống chỉ tự tải file từ tên miền `pexels.com`. File tải về **không commit**; khi render, workflow tải lại và đối chiếu `sha256`.
+- **Footage của bạn**: tải lên qua giao diện (≤ 40 MB) hoặc đặt vào `public/footage/user/<id>/`. Các file này **được commit**.
+- **Footage giữ chỗ**: ánh sáng trừu tượng tự tạo bằng FFmpeg. Bản final từ chối dùng loại này, trừ khi bạn chủ động bật "chỉ để thử quy trình".
+- **Nhạc nền**: `public/music/catalog.json`. Mặc định là `ambient-pad-01`, tổng hợp bằng FFmpeg (không dùng bản ghi của ai). Thêm nhạc của bạn theo `public/music/README.md`.
+- **Font**: Be Vietnam Pro và Dancing Script, giấy phép SIL OFL (`public/fonts/LICENSE-*.txt`).
+
+> Pexels License cho phép dùng miễn phí, nhưng người duyệt vẫn nên xem từng footage ở GATE 1 (khuôn mặt nhận diện được, nhãn hiệu, bối cảnh nhạy cảm).
+
+---
+
+## 7. Kiểm soát chất lượng (QC)
+
+Sau mỗi lần render, `reports/qc/<id>.<mode>.qc.{json,md}` ghi lại:
+
+| Kiểm tra | Cách làm |
+|---|---|
+| File tồn tại | kích thước > 10 KB |
+| Độ phân giải | ffprobe: 720×1280 (preview) / 1080×1920 (final) |
+| FPS | ffprobe: 30 |
+| Codec | H.264, `yuv420p` (dải màu TV, BT.709) |
+| Âm thanh | có luồng AAC; `volumedetect` không im lặng; lời đọc nghe được (khi dùng giọng thật) |
+| Thời lượng | 45–60 giây và khớp timeline |
+| Không thiếu footage | `blackdetect`: không có đoạn đen > 0,8 giây; mọi asset tồn tại và qua kiểm tra |
+| Phụ đề trong vùng an toàn | render riêng lớp phụ đề của **từng câu**, đo pixel thật, tối đa 2 dòng |
+| Giọng thật / footage thật | preview: cảnh báo; final: lỗi (trừ khi bạn chủ động cho phép) |
+
+Vùng an toàn (khung 1080×1920) là quy ước thận trọng của dự án: chừa 250 px phía trên, 500 px phía dưới, 80 px bên trái và 170 px bên phải (cột nút tương tác). Đây **không** phải số liệu chính thức của Meta. Có thể chỉnh trong `src/styles/tokens.ts`.
+
+---
+
+## 8. Lệnh cho người phát triển
+
+Chủ kênh không cần phần này. Yêu cầu: Node 22, FFmpeg.
+
+```bash
+npm ci
+```
+
+```bash
+npm run typecheck && npm test
+```
+
+```bash
+npm run ngam -- help
+```
+
+```bash
+npm run selftest -- --mode preview
+```
+
+```bash
+npm run studio
+```
+
+Các lệnh chính: `prepare`, `storyboard`, `assets:search|choose|add|placeholder|check`, `voice`, `voice:test`, `timeline`, `approve` (chỉ dùng cho con người), `render`, `qc`, `status`, `index`, `validate`. Trong môi trường đã có sẵn Chromium, đặt `REMOTION_BROWSER_EXECUTABLE` để Remotion không tải trình duyệt.
+
+Kiểm thử giao diện (cần Playwright): `node tests/ui-smoke.mjs`.
+
+---
+
+## 9. Giới hạn hiện tại
+
+- **Giọng đọc thật chưa được kiểm chứng**: adapter FPT và Viettel mới được kiểm thử bằng HTTP giả lập vì chưa có khóa. Sau khi thêm `FPT_API_KEY`, hãy render preview và nghe thử trước khi dùng hàng loạt.
+- **Pexels chưa được gọi thật** từ môi trường xây dựng (mạng bị chặn). Client được kiểm thử bằng dữ liệu giả lập theo cấu trúc API Pexels.
+- **Bản nháp lời đọc tự động chỉ là trích ý**, nên cần biên tập. Muốn có bản nháp tốt hơn, nhờ Claude dùng skill `.claude/skills/ngam-reels`.
+- **Gợi ý hình ảnh dựa trên từ khóa** và cần được rà lại ở GATE 1.
+- **Tốc độ render**: khoảng 2,5 phút cho preview 58 giây trên máy 4 nhân. Máy GitHub mặc định có thể chậm hơn.
+- **GitHub Pages với repo riêng tư** phụ thuộc gói GitHub của bạn. Nếu không dùng được, vẫn có thể thao tác thẳng trên GitHub: sửa file trong trình duyệt, rồi vào **Actions → Pipeline/Render → Run workflow**.
