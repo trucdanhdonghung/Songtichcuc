@@ -414,10 +414,22 @@ function bindDetail(v, narration, storyboardFile, sb, manifest, runs) {
   $('#narration').addEventListener('input', countNarr);
   countNarr();
 
+  // Trước khi ghi đè: nếu file trên GitHub đã đổi (workflow vừa chạy, hoặc bạn lưu ở tab khác)
+  // thì tải lại thay vì ghi đè lên bản mới hơn (tránh lỗi 409 và mất thay đổi của workflow).
+  const isStale = async (file, loaded) => {
+    const latest = await readFile(file);
+    if (latest?.sha === loaded?.sha) return false;
+    toast('File vừa được cập nhật trên GitHub (workflow vừa chạy). Đã tải lại bản mới — hãy sửa lại rồi lưu.', true);
+    await openVideo(v.id, false);
+    return true;
+  };
+
   $('#btn-save-narr').onclick = guard(async () => {
     const text = $('#narration').value;
     if (text === narration?.text) return toast('Lời đọc không thay đổi.');
-    await writeFile(v.files.narration, textToB64(text), `Sửa lời đọc: ${v.id}`, narration?.sha);
+    if (await isStale(v.files.narration, narration)) return;
+    const res = await writeFile(v.files.narration, textToB64(text), `Sửa lời đọc: ${v.id}`, narration?.sha);
+    if (narration) narration.sha = res.content.sha;
     toast('Đã lưu lời đọc.');
     await dispatch('pipeline.yml', {action: 'storyboard', video_id: v.id});
   });
@@ -433,7 +445,9 @@ function bindDetail(v, narration, storyboardFile, sb, manifest, runs) {
     });
     const picked = $('input[name=style]:checked');
     if (picked) sb.style = picked.value;
-    await writeFile(v.files.storyboard, textToB64(`${JSON.stringify(sb, null, 2)}\n`), `Sửa storyboard: ${v.id}`, storyboardFile.sha);
+    if (await isStale(v.files.storyboard, storyboardFile)) return;
+    const res = await writeFile(v.files.storyboard, textToB64(`${JSON.stringify(sb, null, 2)}\n`), `Sửa storyboard: ${v.id}`, storyboardFile.sha);
+    storyboardFile.sha = res.content.sha;
     toast('Đã lưu storyboard.');
     await dispatch('pipeline.yml', {action: 'index', video_id: v.id});
   });
