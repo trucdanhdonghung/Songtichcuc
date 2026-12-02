@@ -33,6 +33,7 @@ const studioTimeline: Timeline = {
   music: null,
   outro: {startFrame: 165, durationInFrames: 135, brandName: BRAND.name, message: BRAND.message, tagline: BRAND.tagline},
   grade: {preset: 'warm-muted', grain: 0.06, vignette: 0.45},
+  style: 'cinematic-doc',
 };
 
 export const RemotionRoot: React.FC = () => (

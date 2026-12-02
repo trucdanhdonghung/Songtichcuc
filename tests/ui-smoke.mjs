@@ -11,7 +11,7 @@ const {chromium} = require('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shotDir = process.argv[2];
 
-const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2'};
+const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg'};
 const server = createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname;
   let file = path.join(ROOT, 'web', p === '/' ? 'index.html' : p);
@@ -89,6 +89,22 @@ try {
   check((await page.locator('.asset').count()) === 7, 'Thẻ asset cho 7 cảnh');
   check(await page.locator('#btn-preview').isDisabled(), 'Render preview bị khóa khi chưa duyệt GATE 1');
   check(await page.locator('#btn-final').isDisabled(), 'Render final bị khóa khi chưa duyệt GATE 2');
+  const presets = JSON.parse(readFileSync(path.join(ROOT, 'web/styles/presets.json'), 'utf8'));
+  check((await page.locator('.style-card').count()) === presets.length, `Bảng chọn style: ${presets.length} preset`);
+  check(await page.locator('.style-card.sel input[value=cinematic-doc]').count() === 1, 'Style mặc định được chọn sẵn');
+  const brokenThumbs = await page.$$eval('.style-card img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
+  check(brokenThumbs === 0, 'Ảnh xem trước style tải được');
+  check((await page.locator('.catalog li').count()) >= 90, 'Danh mục thư viện Lemo-Opuscar hiển thị');
+  if (shotDir) {
+    await page.locator('.styles').scrollIntoViewIfNeeded();
+    await page.screenshot({path: path.join(shotDir, 'ui-styles.png'), fullPage: false});
+  }
+  await page.click('.style-card:has(input[value=newsreel])');
+  check(await page.locator('.style-card.sel input[value=newsreel]').count() === 1, 'Chọn style newsreel');
+  await page.click('#btn-save-sb');
+  await page.waitForTimeout(400);
+  const sbWrite = writes.find((w) => w.path.endsWith('.storyboard.json'));
+  check(sbWrite && JSON.parse(Buffer.from(sbWrite.body.content, 'base64').toString('utf8')).style === 'newsreel', 'Lưu style vào storyboard.json');
   if (shotDir) await page.screenshot({path: path.join(shotDir, 'ui-detail.png'), fullPage: false});
 
   // Sửa lời đọc → commit file + gọi workflow storyboard

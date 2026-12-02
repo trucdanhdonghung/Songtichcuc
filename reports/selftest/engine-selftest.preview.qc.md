@@ -1,10 +1,10 @@
 # Báo cáo QC — engine-selftest (preview)
 
 **Kết quả:** ✅ ĐẠT  
-**Thời điểm:** 2026-12-02T13:39:25.517Z  
+**Thời điểm:** 2026-12-02T14:25:44.227Z  
 **Giọng đọc:** MOCK (im lặng — chưa phải giọng thật)  
 **Footage giữ chỗ:** s01, s02, s03, s04, s05, s06, s07  
-**Timeline hash:** `6fa49a357168fdab142c0f0d`
+**Timeline hash:** `06cb44bc38ba5d4c94c2f0a2`
 
 | | Kiểm tra | Chi tiết |
 |---|---|---|

@@ -30,6 +30,7 @@ description: Biến một bài viết của kênh "Ngẫm chuyện đời – ch
    - `visual.search_query`: tiếng Anh, 3–6 từ, cụ thể (vd `woman waiting at dinner table looking at door`).
    - `camera`: push-in / pull-out / pan-left / pan-right / pan-up / pan-down / parallax / static — xen kẽ, chậm.
    - `transition`: cảnh 1 luôn `cut`; giữa các cảnh `crossfade`; `dip-to-black` cho chỗ chuyển ý lớn hoặc trước thông điệp.
+   - `style`: mặc định `cinematic-doc`. Chỉ đổi khi chủ kênh yêu cầu (`npm run ngam -- style <id> <style>`; danh sách: `npm run ngam -- styles`). Có thể gợi ý 1–2 style hợp chủ đề, nhưng chủ kênh quyết.
    - **Không** sửa khối `asset` trong storyboard (được đồng bộ từ asset-manifest).
 
 5. **Asset**: `assets:search` (cần PEXELS_API_KEY) hoặc để chủ kênh gán footage riêng; `assets:placeholder` chỉ để thử.

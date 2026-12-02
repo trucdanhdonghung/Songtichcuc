@@ -1,0 +1,219 @@
+[
+  {
+    "id": "cinematic-doc",
+    "name": "Phim tài liệu ấm (mặc định)",
+    "summary": "Màu ấm trầm, hạt phim nhẹ, vignette mềm: nhận diện chuẩn của kênh.",
+    "suits": "Mọi trụ cột — đặc biệt gia đình, tình thân, bình an.",
+    "source": null,
+    "cost": "nhẹ",
+    "hardCuts": false
+  },
+  {
+    "id": "silent-film",
+    "name": "Phim câm 1920",
+    "summary": "Bạc ánh nâu, khung phim rung và nhấp nháy, vết xước, chuyển động 16 hình/giây quay tay.",
+    "suits": "Chuyện đời xưa, ký ức, bài học từ ông bà cha mẹ.",
+    "source": {
+      "slug": "silent-film",
+      "en": "1920s Silent Film",
+      "cn": "1920s 默片"
+    },
+    "cost": "vừa",
+    "hardCuts": false
+  },
+  {
+    "id": "newsreel",
+    "name": "Thời sự điện ảnh xưa",
+    "summary": "Bạc ấm đơn sắc trong khung chiếu bo góc, rung khung, nhấp nháy, cắt thẳng.",
+    "suits": "Chuyện xưa kể lại, những năm tháng khó khăn, ký ức một thời.",
+    "source": {
+      "slug": "newsreel",
+      "en": "1920s Newsreel",
+      "cn": "1920s 新闻影片"
+    },
+    "cost": "vừa",
+    "hardCuts": true
+  },
+  {
+    "id": "kino-montage",
+    "name": "Áp phích cổ động",
+    "summary": "Footage in mực đen trên giấy ngà, một màu đỏ duy nhất cho phụ đề, cắt thẳng dứt khoát.",
+    "suits": "Ý chí, nỗ lực, trách nhiệm, vượt khó.",
+    "source": {
+      "slug": "kino-montage",
+      "en": "Constructivist Montage",
+      "cn": "构成主义蒙太奇"
+    },
+    "cost": "nhẹ",
+    "hardCuts": true
+  },
+  {
+    "id": "city-symphony",
+    "name": "Giao hưởng thành phố",
+    "summary": "Tương phản cong chữ S, vùng sáng ấm, bóng sâu, điểm nhấn cam đèn đường, cắt theo nhịp.",
+    "suits": "Nhịp sống đô thị, người đi làm xa, chuyện mưu sinh.",
+    "source": {
+      "slug": "city-symphony",
+      "en": "City Symphony",
+      "cn": "城市交响曲"
+    },
+    "cost": "nhẹ",
+    "hardCuts": true
+  },
+  {
+    "id": "tilt-shift",
+    "name": "Thế giới tí hon",
+    "summary": "Mờ trên dưới như ống kính nghiêng, màu tươi như mô hình, chuyển động giật kiểu time-lapse.",
+    "suits": "Nhìn đời từ xa, chuyện nhỏ giữa thế giới lớn (cần footage quay từ trên cao).",
+    "source": {
+      "slug": "tilt-shift",
+      "en": "Tilt-Shift Miniature",
+      "cn": "移轴微缩"
+    },
+    "cost": "vừa",
+    "hardCuts": false
+  },
+  {
+    "id": "camcorder-tape",
+    "name": "Băng video gia đình",
+    "summary": "Ám vàng, lệch kênh màu, vạch quét, cân bằng trắng trôi nhẹ như băng VHS cũ.",
+    "suits": "Ký ức tuổi thơ, kỷ niệm gia đình, \"ngày ấy\".",
+    "source": {
+      "slug": "backrooms",
+      "en": "Liminal Found Footage",
+      "cn": "后室录像带"
+    },
+    "cost": "vừa",
+    "hardCuts": false
+  },
+  {
+    "id": "one-bit-dither",
+    "name": "Chấm điểm 1-bit",
+    "summary": "Đúng hai màu: mực gần đen và giấy ngà; mọi sắc độ thành chấm ma trận.",
+    "suits": "Đêm, nỗi nhớ, tĩnh lặng, chiêm nghiệm.",
+    "source": {
+      "slug": "one-bit-dither",
+      "en": "1-bit Dither",
+      "cn": "1-bit 点阵"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "halftone-dossier",
+    "name": "Tram báo cũ",
+    "summary": "Chấm tram tròn một màu mực xanh đen trên giấy kem, như trang báo in cũ.",
+    "suits": "Chuyện thường ngày dí dỏm, bài học nhỏ.",
+    "source": {
+      "slug": "halftone-dossier",
+      "en": "Halftone Dossier",
+      "cn": "网点档案"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "risograph",
+    "name": "In riso hai màu",
+    "summary": "Hai bản mực trong suốt in chồng lệch nhau trên giấy ấm, hạt chấm nhỏ.",
+    "suits": "Sống tích cực, biết đủ, những niềm vui giản dị.",
+    "source": {
+      "slug": "risograph",
+      "en": "Risograph Print",
+      "cn": "孔版印刷"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "pop-art",
+    "name": "Pop art",
+    "summary": "Màu cơ bản phẳng, nét viền đen, chấm Ben-Day đỏ trên giấy.",
+    "suits": "Nội dung vui, đồ vật quen thuộc, góc nhìn lạc quan.",
+    "source": {
+      "slug": "pop-art",
+      "en": "Pop Art",
+      "cn": "波普艺术"
+    },
+    "cost": "nặng",
+    "hardCuts": true
+  },
+  {
+    "id": "thermal-camera",
+    "name": "Camera nhiệt",
+    "summary": "Độ sáng thành \"nhiệt độ\" trên dải màu đen–tím–cam–vàng, hình hơi nhòe như cảm biến nhiệt.",
+    "suits": "Hơi ấm tình người, bàn tay, bữa cơm (dùng điểm xuyết, không cả video).",
+    "source": {
+      "slug": "thermal-camera",
+      "en": "Thermal Camera",
+      "cn": "热成像"
+    },
+    "cost": "vừa",
+    "hardCuts": false
+  },
+  {
+    "id": "ink-wash",
+    "name": "Thủy mặc",
+    "summary": "Chỉ có mực: từ xám lạnh nhạt đến đen ấm, loang thành từng lớp trên giấy dó.",
+    "suits": "Bình an, buông bỏ, đạo lý, chiêm nghiệm sâu.",
+    "source": {
+      "slug": "ink-wash",
+      "en": "Chinese Ink Wash",
+      "cn": "中国水墨"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "watercolor",
+    "name": "Màu nước",
+    "summary": "Mảng màu loang trong suốt trên giấy cotton ấm, giấy là màu trắng.",
+    "suits": "Gia đình, tuổi thơ, thiên nhiên, những điều dịu dàng.",
+    "source": {
+      "slug": "watercolor",
+      "en": "Watercolor Brush",
+      "cn": "水彩笔刷"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "woodcut",
+    "name": "Khắc gỗ",
+    "summary": "Hai sắc độ mực đen và giấy, ánh sáng chỉ có ở chỗ dao khắc đi qua.",
+    "suits": "Chuyện dân gian, nhân quả, bài học xưa.",
+    "source": {
+      "slug": "woodcut",
+      "en": "Woodcut Print",
+      "cn": "木刻版画"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "engraving",
+    "name": "Khắc đồng",
+    "summary": "Tram đường ngang mảnh, nét dày ở vùng tối và mảnh ở vùng sáng, mực nâu đen trên giấy kem.",
+    "suits": "Đạo lý, chuyện xưa, những điều bền vững.",
+    "source": {
+      "slug": "engraving",
+      "en": "Copperplate Engraving",
+      "cn": "铜版画"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  },
+  {
+    "id": "scratch-film",
+    "name": "Cào trên phim",
+    "summary": "Nền đen nhũ tương, chỉ còn đường viền sáng màu kem rung nhẹ 15 hình/giây (thử nghiệm).",
+    "suits": "Những điều xảy ra trong bóng tối, đoạn mở đầu ngắn (thử nghiệm).",
+    "source": {
+      "slug": "scratch-film",
+      "en": "Scratch Film",
+      "cn": "胶片直刻"
+    },
+    "cost": "nặng",
+    "hardCuts": false
+  }
+]

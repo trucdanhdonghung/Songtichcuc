@@ -12,7 +12,10 @@
     "test": "tsx --test tests/*.test.ts",
     "selftest": "tsx scripts/selftest.ts",
     "check:secrets": "tsx scripts/check-secrets.ts",
-    "lint:workflows": "actionlint .github/workflows/*.yml"
+    "lint:workflows": "actionlint .github/workflows/*.yml",
+    "styles:gallery": "tsx scripts/style-gallery.ts",
+    "styles:catalog": "tsx scripts/build-style-catalog.ts",
+    "qc:subtitles": "tsx scripts/qc-subtitle-variants.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

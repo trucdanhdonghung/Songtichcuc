@@ -1,10 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import type {TimelineGrade, TimelineScene} from '../types';
+import type {TimelineScene} from '../types';
 import {CameraMotion} from './CameraMotion';
-import {gradeFilter} from './ColorGrading';
 
-const SceneLayer: React.FC<{scene: TimelineScene; grade: TimelineGrade; fps: number}> = ({scene, grade, fps}) => {
+const SceneLayer: React.FC<{scene: TimelineScene; filter?: string; fps: number}> = ({scene, filter, fps}) => {
   const frame = useCurrentFrame(); // tính từ lúc lớp cảnh xuất hiện (kể cả phần chồng lấn)
   const total = scene.durationInFrames + scene.transitionFrames;
   const progress = frame / Math.max(1, total);
@@ -29,7 +28,7 @@ const SceneLayer: React.FC<{scene: TimelineScene; grade: TimelineGrade; fps: num
     );
 
   return (
-    <AbsoluteFill style={{opacity, filter: gradeFilter(grade)}}>
+    <AbsoluteFill style={{opacity, filter: filter || undefined}}>
       <CameraMotion move={scene.camera} progress={progress}>
         {media}
       </CameraMotion>
@@ -45,9 +44,10 @@ const DipToBlack: React.FC<{frames: number}> = ({frames}) => {
   return <AbsoluteFill style={{backgroundColor: '#0b0907', opacity}} />;
 };
 
-export const SceneRenderer: React.FC<{scenes: TimelineScene[]; grade: TimelineGrade; fps: number}> = ({
+/** filter: lọc CSS cho từng cảnh (màu ấm của style mặc định); style khác lọc ở StyledFootage. */
+export const SceneRenderer: React.FC<{scenes: TimelineScene[]; filter?: string; fps: number}> = ({
   scenes,
-  grade,
+  filter,
   fps,
 }) => (
   <AbsoluteFill style={{backgroundColor: '#0b0907'}}>
@@ -60,7 +60,7 @@ export const SceneRenderer: React.FC<{scenes: TimelineScene[]; grade: TimelineGr
           from={scene.startFrame - overlap}
           durationInFrames={scene.durationInFrames + overlap}
         >
-          <SceneLayer scene={{...scene, transitionFrames: overlap}} grade={grade} fps={fps} />
+          <SceneLayer scene={{...scene, transitionFrames: overlap}} filter={filter} fps={fps} />
         </Sequence>
       );
     })}

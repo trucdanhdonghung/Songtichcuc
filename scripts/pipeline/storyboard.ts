@@ -1,6 +1,7 @@
 import {existsSync} from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {DEFAULT_STYLE} from '../../src/styles/presets';
 import {BRAND} from '../../src/styles/tokens';
 import {readJson, writeJson, writeText} from '../lib/io';
 import {parseFrontmatter, parsePost} from '../lib/markdown';
@@ -139,6 +140,7 @@ export const buildStoryboard = async (id: string, opts: {pillar?: number | null}
     voice: {provider: n.provider, voice: n.voice, speed: n.speed},
     music: prev?.music ?? {track: 'ambient-pad-01'},
     grade: prev?.grade ?? {preset: 'warm-muted', grain: 0.05, vignette: 0.42},
+    style: prev?.style ?? DEFAULT_STYLE,
     outro: prev?.outro ?? {duration_seconds: 4.5, message: BRAND.message, tagline: BRAND.tagline},
     scenes,
   };

@@ -104,6 +104,8 @@ export interface Timeline {
   music: TimelineMusic | null;
   outro: TimelineOutro;
   grade: TimelineGrade;
+  /** Preset style (src/styles/presets.ts). Thiếu = 'cinematic-doc'. */
+  style?: string;
 }
 
 export interface CinematicReelProps {

@@ -10,7 +10,14 @@ const safeUrl = (u) => (/^https:\/\//.test(String(u ?? '')) ? esc(u) : '#');
 
 const STORE = 'ngam-ui-settings';
 const cfg = () => JSON.parse(localStorage.getItem(STORE) || '{}');
-const state = {index: null, current: null, runs: [], poll: null};
+const state = {index: null, current: null, runs: [], poll: null, presets: null, catalog: null};
+
+// Danh sách preset style + danh mục thư viện Lemo-Opuscar (file tĩnh đi kèm trang).
+async function loadStyleData() {
+  if (state.presets) return;
+  const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  [state.presets, state.catalog] = await Promise.all([get('styles/presets.json'), get('styles/catalog.json')]);
+}
 
 // ---------- GitHub API ----------
 async function gh(path, opts = {}) {
@@ -217,6 +224,7 @@ async function openVideo(id, scroll = true) {
     readJson(v.files.qc_final.replace(/\.md$/, '.json')),
   ]);
   const sb = storyboard ? JSON.parse(storyboard.text) : null;
+  await loadStyleData();
   const runs = state.runs.filter((r) => r.path?.endsWith('render.yml') && r.display_title.endsWith(`· ${id}`));
   const si = stepIndex(v);
 
@@ -250,6 +258,7 @@ async function openVideo(id, scroll = true) {
 
     <div class="card">
       <h3>2 · Storyboard</h3>
+      ${sb ? stylePicker(sb) : ''}
       ${sb ? storyboardTable(sb) : '<p class="muted">Chưa có storyboard.</p>'}
       <div class="row"><span class="spacer"></span><button id="btn-save-sb" ${sb ? '' : 'disabled'}>Lưu thay đổi storyboard</button></div>
     </div>
@@ -303,6 +312,35 @@ async function openVideo(id, scroll = true) {
 const CAMERAS = ['push-in', 'pull-out', 'pan-left', 'pan-right', 'pan-up', 'pan-down', 'parallax', 'static'];
 const TRANSITIONS = ['cut', 'crossfade', 'dip-to-black'];
 const opts = (list, cur) => list.map((x) => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('');
+
+function stylePicker(sb) {
+  const presets = state.presets || [];
+  if (!presets.length) return '';
+  const cur = sb.style || 'cinematic-doc';
+  const cards = presets
+    .map(
+      (p) => `<label class="style-card ${p.id === cur ? 'sel' : ''}" title="${esc(p.suits)}">
+        <input type="radio" name="style" value="${esc(p.id)}" ${p.id === cur ? 'checked' : ''}>
+        <img src="styles/${esc(p.id)}.jpg" alt="" loading="lazy">
+        <b>${esc(p.name)}</b>
+        <span class="muted small">${esc(p.summary)}</span>
+        <span class="small">${p.source ? `Lemo-Opuscar · ${esc(p.source.en)}` : 'Nhận diện của kênh'} · render ${esc(p.cost)}</span>
+      </label>`,
+    )
+    .join('');
+  const cat = state.catalog?.styles || [];
+  const catalog = cat.length
+    ? `<details class="catalog"><summary>Xem cả ${cat.length} style của thư viện Lemo-Opuscar (${cat.filter((s) => s.preset).length} có preset cho Reels)</summary>
+        <p class="hint">● chọn được ở trên · ○ là phim dựng hoàn toàn bằng code (vẽ, 3D, shader…), không áp lên footage được — làm thành phim riêng bằng skill Lemo-Opuscar.</p>
+        <ul>${cat
+          .map((s) => `<li>${s.preset ? '●' : '○'} <a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.en)}</a> <span class="muted">${esc(s.cn)} · ${esc(s.group_vi || '')}</span></li>`)
+          .join('')}</ul></details>`
+    : '';
+  return `<h4>Style hình ảnh</h4>
+    <p class="hint">Bộ áo phủ lên footage của cả video. Ảnh xem trước dùng hình vẽ mẫu; footage thật sẽ giàu chi tiết hơn.
+      Đổi style là đổi storyboard → phải duyệt lại GATE 1.</p>
+    <div class="styles">${cards}</div>${catalog}`;
+}
 
 function storyboardTable(sb) {
   return `<table><thead><tr><th>Cảnh</th><th>Lời đọc</th><th>Hình ảnh (mô tả · từ khóa tìm)</th><th>Camera · chuyển cảnh</th><th>Asset</th></tr></thead><tbody>
@@ -393,11 +431,16 @@ function bindDetail(v, narration, storyboardFile, sb, manifest, runs) {
       s.camera = $('[data-f=camera]', tr).value;
       if (!$('[data-f=transition]', tr).disabled) s.transition = $('[data-f=transition]', tr).value;
     });
+    const picked = $('input[name=style]:checked');
+    if (picked) sb.style = picked.value;
     await writeFile(v.files.storyboard, textToB64(`${JSON.stringify(sb, null, 2)}\n`), `Sửa storyboard: ${v.id}`, storyboardFile.sha);
     toast('Đã lưu storyboard.');
     await dispatch('pipeline.yml', {action: 'index', video_id: v.id});
   });
 
+  document.querySelectorAll('input[name=style]').forEach((r) => {
+    r.onchange = () => document.querySelectorAll('.style-card').forEach((c) => c.classList.toggle('sel', $('input', c).checked));
+  });
   $('#btn-search').onclick = guard(() => dispatch('pipeline.yml', {action: 'assets-search', video_id: v.id}));
   $('#btn-placeholder').onclick = guard(() => dispatch('pipeline.yml', {action: 'assets-placeholder', video_id: v.id}));
   $('#btn-check').onclick = guard(() => dispatch('pipeline.yml', {action: 'assets-check', video_id: v.id}));

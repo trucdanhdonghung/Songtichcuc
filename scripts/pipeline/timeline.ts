@@ -1,4 +1,5 @@
 import path from 'node:path';
+import {getStyle} from '../../src/styles/presets';
 import {BRAND, VIDEO} from '../../src/styles/tokens';
 import type {SubtitleCue, Timeline, TimelineScene, TimelineVoiceClip, Transition} from '../../src/types';
 import {canonical, sha256, writeJson} from '../lib/io';
@@ -36,6 +37,7 @@ export const buildTimeline = ({storyboard: sb, manifest, voice, music}: Timeline
   });
   if (problems.length) throw new TimelineError(`Chưa đủ điều kiện dựng timeline:\n- ${problems.join('\n- ')}`);
 
+  const preset = getStyle(sb.style);
   const outroFrames = f(sb.outro.duration_seconds);
   const baseNarration = sceneData.reduce((acc, {v}) => acc + v!.duration_seconds + VOICE_OFFSET + GAP, LEAD_IN);
   const baseTotal = baseNarration + (LAST_GAP - GAP) + sb.outro.duration_seconds;
@@ -51,7 +53,9 @@ export const buildTimeline = ({storyboard: sb, manifest, voice, music}: Timeline
   sceneData.forEach(({s, a, v}, i) => {
     const isFirst = i === 0;
     const isLast = i === sceneData.length - 1;
-    const trans: Transition = isFirst ? 'cut' : s.transition;
+    // Style cắt thẳng (thời sự, cổ động…) bỏ crossfade; dip-to-black vẫn giữ làm dấu ngắt.
+    const wanted: Transition = preset.hardCuts && s.transition === 'crossfade' ? 'cut' : s.transition;
+    const trans: Transition = isFirst ? 'cut' : wanted;
     const transFrames = TRANSITION_FRAMES[trans];
     const voiceStart = cursor + f((isFirst ? LEAD_IN : 0) + VOICE_OFFSET);
     const voiceFrames = Math.ceil(v!.duration_seconds * fps);
@@ -145,6 +149,7 @@ export const buildTimeline = ({storyboard: sb, manifest, voice, music}: Timeline
       tagline: sb.outro.tagline,
     },
     grade: sb.grade,
+    style: preset.id,
   };
 };
 

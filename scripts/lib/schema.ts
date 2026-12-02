@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {CAMERA_MOVES, TRANSITIONS, type CameraMove, type Transition} from '../../src/types';
+import {DEFAULT_STYLE, STYLE_IDS} from '../../src/styles/presets';
 
 /**
  * Giấy phép được chấp nhận. Bất kỳ giá trị nào khác → asset bị chặn.
@@ -127,6 +128,8 @@ export const StoryboardSchema = z.object({
     grain: z.number().min(0).max(0.2),
     vignette: z.number().min(0).max(1),
   }),
+  /** Preset style (src/styles/presets.ts) — đổi style sau GATE 1 phải duyệt lại. */
+  style: z.enum(STYLE_IDS).default(DEFAULT_STYLE),
   outro: z.object({
     duration_seconds: z.number().min(2.5).max(8),
     message: z.string(),
@@ -231,4 +234,5 @@ export const TimelineFileSchema = z.object({
     tagline: z.string(),
   }),
   grade: z.object({preset: z.enum(['warm-muted', 'neutral-soft']), grain: z.number(), vignette: z.number()}),
+  style: z.enum(STYLE_IDS).optional(),
 });

@@ -5,12 +5,13 @@
  * Trong thực tế các lệnh này được GitHub Actions gọi; chủ kênh thao tác qua giao diện web.
  */
 import {existsSync} from 'node:fs';
-import {readdir} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {addUserAsset, chooseCandidate, fetchAndCheckAssets, placeholderAssets, searchAssets} from './assets/manager';
 import {ensureMusic} from './assets/music';
 import {approveGate, gateStatus} from './gates';
-import {readJson} from './lib/io';
+import {readJson, writeJson} from './lib/io';
+import {STYLE_PRESETS, getStyle, isStyleId} from '../src/styles/presets';
 import {ROOT, rel, videoPaths} from './lib/paths';
 import {ApprovalSchema, ManifestSchema, MusicCatalogSchema, StoryboardSchema, TimelineFileSchema, VoiceManifestSchema} from './lib/schema';
 import {narrationStats, readNarration} from './pipeline/narration';
@@ -36,6 +37,8 @@ Lệnh:
   approve <id> --gate 1|2 --by "<tên>" [--note "..."] [--run <id lần chạy>]
   render <id> --mode preview|final [--allow-mock-voice] [--allow-placeholders]
   qc <id> --mode preview|final    QC lại file đã render
+  styles [--all]                  Danh sách preset style (--all: cả 99 style Lemo-Opuscar)
+  style <id> <style>              Chọn style cho video (phải duyệt lại GATE 1)
   status [id]                     Trạng thái sản xuất
   index                           Cập nhật production/index.json (cho giao diện web)
   validate                        Kiểm tra toàn bộ JSON trong repo
@@ -227,6 +230,33 @@ const main = async () => {
     case 'gates': {
       const s = await gateStatus(need(pos[0], 'video_id'));
       console.log(`GATE 1: ${s.gate1} · GATE 2: ${s.gate2} · plan_hash ${s.planHash}`);
+      break;
+    }
+    case 'styles': {
+      for (const s of STYLE_PRESETS) {
+        console.log(`${s.id.padEnd(18)} ${s.name}${s.source ? ` ← ${s.source.en}` : ''} [${s.cost}]\n${' '.repeat(19)}${s.summary}`);
+      }
+      if (flags.all) {
+        const cat = JSON.parse(await readFile(path.join(ROOT, 'web/styles/catalog.json'), 'utf8')) as {
+          styles: {slug: string; en: string; group_vi: string | null; preset: string | null}[];
+        };
+        console.log(`\nThư viện Lemo-Opuscar (${cat.styles.length} style):`);
+        for (const s of cat.styles) {
+          console.log(`  ${s.preset ? '●' : '○'} ${s.slug.padEnd(24)} ${s.en} · ${s.group_vi ?? ''}${s.preset ? ` → preset ${s.preset}` : ''}`);
+        }
+        console.log('  ● có preset cho Reels · ○ cần làm phim riêng bằng skill Lemo-Opuscar');
+      }
+      break;
+    }
+    case 'style': {
+      const id = need(pos[0], 'video_id');
+      const style = need(pos[1], 'style');
+      if (!isStyleId(style)) throw new Error(`Style không tồn tại: ${style}. Xem: npm run ngam -- styles`);
+      const sb = await loadStoryboard(id);
+      const before = sb.style;
+      await writeJson(videoPaths(id).storyboard, {...sb, style});
+      console.log(`✓ ${id}: style ${before} → ${style} (${getStyle(style).name})`);
+      if (before !== style) console.log('  Storyboard đã đổi → nếu đã duyệt GATE 1, cần duyệt lại trước khi render.');
       break;
     }
     case 'validate':

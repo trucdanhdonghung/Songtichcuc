@@ -24,6 +24,7 @@ Hai **cổng duyệt của con người** không bao giờ bị tự động vư
 7. [Kiểm soát chất lượng (QC)](#7-kiểm-soát-chất-lượng-qc)
 8. [Lệnh cho người phát triển](#8-lệnh-cho-người-phát-triển)
 9. [Giới hạn hiện tại](#9-giới-hạn-hiện-tại)
+10. [Style video (thư viện Lemo-Opuscar)](#10-style-video-thư-viện-lemo-opuscar)
 
 ---
 
@@ -71,7 +72,7 @@ Token chỉ lưu trong trình duyệt của bạn (localStorage). Không dùng g
 | 0 | Thêm bài viết vào `content/posts/` (theo mẫu CLAUDE.md 3.1, có thể nhờ Claude viết) | — |
 | 1 | Cột trái → **Bài viết** → **Tạo video** | Workflow *Pipeline · prepare*: tạo lời đọc nháp, storyboard, manifest |
 | 2 | Mở video → **1 · Lời đọc**: biên tập (mỗi đoạn = một cảnh, nên 100–135 âm tiết) → **Lưu lời đọc & cập nhật storyboard** | Dựng lại storyboard, ước lượng thời lượng |
-| 3 | **2 · Storyboard**: sửa mô tả hình ảnh, từ khóa tìm, camera, chuyển cảnh → **Lưu** | — |
+| 3 | **2 · Storyboard**: chọn **Style hình ảnh** (xem mục 10), sửa mô tả hình ảnh, từ khóa tìm, camera, chuyển cảnh → **Lưu thay đổi storyboard** | — |
 | 4 | **3 · Asset**: **Tìm footage Pexels** (bấm ảnh nhỏ để đổi lựa chọn) hoặc **Dùng footage của bạn** (tải file lên + chọn giấy phép) | Tải, kiểm tra định dạng, độ phân giải, giấy phép |
 | 5 | **4 · GATE 1** → **Duyệt GATE 1** (ghi tên tài khoản GitHub của bạn) | Ghi `content/approved/<id>.approval.json`, khóa theo mã băm nội dung |
 | 6 | **5 · Preview** → **Render preview** | Tạo giọng đọc, dựng timeline, render 720×1280, chạy QC |
@@ -234,9 +235,11 @@ npm run selftest -- --mode preview
 npm run studio
 ```
 
-Các lệnh chính: `prepare`, `storyboard`, `assets:search|choose|add|placeholder|check`, `voice`, `voice:test`, `timeline`, `approve` (chỉ dùng cho con người), `render`, `qc`, `status`, `index`, `validate`. Trong môi trường đã có sẵn Chromium, đặt `REMOTION_BROWSER_EXECUTABLE` để Remotion không tải trình duyệt.
+Các lệnh chính: `prepare`, `storyboard`, `styles`, `style`, `assets:search|choose|add|placeholder|check`, `voice`, `voice:test`, `timeline`, `approve` (chỉ dùng cho con người), `render`, `qc`, `status`, `index`, `validate`. Trong môi trường đã có sẵn Chromium, đặt `REMOTION_BROWSER_EXECUTABLE` để Remotion không tải trình duyệt.
 
 Kiểm thử giao diện (cần Playwright): `node tests/ui-smoke.mjs`.
+
+Sau khi sửa `src/styles/presets.ts` hoặc `src/components/StyleLayer.tsx`: chạy `npm run styles:gallery` để cập nhật ảnh xem trước + `web/styles/presets.json`. Danh mục thư viện (`web/styles/catalog.json`) tạo lại bằng `LEMO_DIR=<thư mục clone lemo-opuscar> npm run styles:catalog`.
 
 ---
 
@@ -246,5 +249,73 @@ Kiểm thử giao diện (cần Playwright): `node tests/ui-smoke.mjs`.
 - **Pexels chưa được gọi thật** từ môi trường xây dựng (mạng bị chặn). Client được kiểm thử bằng dữ liệu giả lập theo cấu trúc API Pexels.
 - **Bản nháp lời đọc tự động chỉ là trích ý**, nên cần biên tập. Muốn có bản nháp tốt hơn, nhờ Claude dùng skill `.claude/skills/ngam-reels`.
 - **Gợi ý hình ảnh dựa trên từ khóa** và cần được rà lại ở GATE 1.
-- **Tốc độ render**: khoảng 2,5 phút cho preview 58 giây trên máy 4 nhân. Máy GitHub mặc định có thể chậm hơn.
+- **Tốc độ render**: khoảng 2,5 phút cho preview 58 giây trên máy 4 nhân với style mặc định; style "nặng" lâu gấp 2–3 lần (mục 10). Máy GitHub mặc định có thể chậm hơn.
+- **Style mới chỉ được thử trên footage giữ chỗ và hình vẽ mẫu.** Hãy render preview với footage thật trước khi chọn style cho video đăng.
 - **GitHub Pages với repo riêng tư** phụ thuộc gói GitHub của bạn. Nếu không dùng được, vẫn có thể thao tác thẳng trên GitHub: sửa file trong trình duyệt, rồi vào **Actions → Pipeline/Render → Run workflow**.
+
+---
+
+## 10. Style video (thư viện Lemo-Opuscar)
+
+Engine có **17 style** phủ lên footage: style mặc định của kênh (`cinematic-doc`) và 16 style phỏng theo thư viện
+[Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar). Mỗi video chọn **một** style cho cả video.
+Lời kết thương hiệu (nền kem, chữ thư pháp) không đổi theo style.
+
+![Bảng xem trước các style](reports/styles/contact-sheet.jpg)
+
+*Ảnh xem trước dựng trên một hình vẽ mẫu. Footage quay thật sẽ giàu chi tiết hơn.*
+
+### Chọn style cho một video
+
+1. Mở video trên giao diện web → thẻ **2 · Storyboard** → khung **Style hình ảnh**.
+2. Bấm vào ảnh của style muốn dùng → **Lưu thay đổi storyboard**.
+3. Đổi style là đổi storyboard, nên **GATE 1 phải duyệt lại**. Sau đó render preview để xem style trên footage thật rồi mới duyệt GATE 2.
+
+Có thể làm trên GitHub mà không cần giao diện: **Actions → Pipeline → Run workflow**, `action = set-style`, `video_id = <id>`, `value = <id style>`.
+
+### Danh sách style
+
+| ID | Tên | Cảm giác | Hợp với | Render |
+|---|---|---|---|---|
+| `cinematic-doc` | Phim tài liệu ấm (mặc định) | Ấm trầm, hạt phim nhẹ | Mọi trụ cột | nhẹ |
+| `silent-film` | Phim câm 1920 | Bạc ánh nâu, rung, nhấp nháy, xước, chuyển động 16 hình/giây | Ký ức, chuyện ông bà cha mẹ | vừa |
+| `newsreel` | Thời sự điện ảnh xưa | Bạc ấm đơn sắc trong khung chiếu bo góc, cắt thẳng | Chuyện xưa, một thời khó khăn | vừa |
+| `kino-montage` | Áp phích cổ động | Mực đen trên giấy ngà, phụ đề trên dải đỏ, cắt thẳng | Ý chí, nỗ lực, vượt khó | nhẹ |
+| `city-symphony` | Giao hưởng thành phố | Tương phản chữ S, vạch cam đèn đường, cắt thẳng | Nhịp sống đô thị, mưu sinh | nhẹ |
+| `tilt-shift` | Thế giới tí hon | Mờ trên dưới, màu tươi như mô hình, chuyển động giật | Nhìn đời từ xa (cần footage quay từ cao) | vừa |
+| `camcorder-tape` | Băng video gia đình | Ám vàng, lệch màu, vạch quét | Ký ức tuổi thơ, "ngày ấy" | vừa |
+| `one-bit-dither` | Chấm điểm 1-bit | Đúng hai màu, sắc độ thành chấm | Đêm, nỗi nhớ, tĩnh lặng | nặng |
+| `halftone-dossier` | Tram báo cũ | Chấm tram mực xanh đen trên giấy kem | Chuyện thường ngày dí dỏm | nặng |
+| `risograph` | In riso hai màu | Hai mực in chồng lệch bản trên giấy ấm | Biết đủ, niềm vui giản dị | nặng |
+| `pop-art` | Pop art | Màu phẳng, viền đen, chấm Ben-Day, cắt thẳng | Nội dung vui, lạc quan | nặng |
+| `thermal-camera` | Camera nhiệt | Độ sáng thành dải màu nhiệt | Hơi ấm tình người (nên dùng điểm xuyết) | vừa |
+| `ink-wash` | Thủy mặc | Chỉ có mực loang trên giấy dó | Bình an, buông bỏ, đạo lý | nặng |
+| `watercolor` | Màu nước | Mảng màu loang trên giấy cotton | Gia đình, tuổi thơ, thiên nhiên | nặng |
+| `woodcut` | Khắc gỗ | Đen – giấy, vệt dao khắc | Chuyện dân gian, nhân quả | nặng |
+| `engraving` | Khắc đồng | Tram đường ngang mảnh trên giấy kem | Đạo lý, chuyện xưa | nặng |
+| `scratch-film` | Cào trên phim (thử nghiệm) | Chỉ còn đường viền sáng trên nền đen | Đoạn mở đầu ngắn | nặng |
+
+"Render nặng" nghĩa là bộ lọc chất liệu chạy trên từng khung hình, nên render lâu hơn. Số đo trên máy 4 nhân, preview 58 giây: mặc định ~2,5 phút · `silent-film` ~3,8 phút · `ink-wash` ~7 phút (QC: [reports/styles/ink-wash.preview.qc.md](reports/styles/ink-wash.preview.qc.md)). Bản final nhiều điểm ảnh hơn 2,25 lần nên lâu hơn tương ứng. Máy GitHub mặc định có thể chậm hơn; workflow render cho phép tối đa 60 phút.
+
+### Mỗi style thay đổi những gì
+
+- **Màu và chất liệu** của footage: lọc màu, tram, chấm, mực, giấy, dải màu nhiệt.
+- **Chuyển động**: rung khung, nhấp nháy, chuyển động thưa kiểu quay tay hoặc time-lapse (lời đọc và nhạc vẫn mượt bình thường).
+- **Lớp phủ**: vết xước, bụi, vạch quét, khung chiếu bo góc, mờ tilt-shift.
+- **Kiểu phụ đề**: chữ kem có bóng (mặc định), dải tối, tấm nền tối, chữ mực trên tấm giấy (các style in ấn nền sáng), dải màu nhấn, vạch nhấn. Mọi kiểu đều nằm trong vùng an toàn và được QC đo pixel như cũ.
+- **Chuyển cảnh**: các style "cắt thẳng" (`newsreel`, `kino-montage`, `city-symphony`, `pop-art`) tự đổi crossfade thành cắt; `dip-to-black` vẫn giữ.
+
+### Còn 82 style kia thì sao?
+
+Thư viện có **99 style**. Phần lớn là **phim dựng hoàn toàn bằng code**: vẽ tay sinh bằng máy, mô hình 3D, shader,
+bản đồ, sơ đồ, nhân vật hoạt hình. Chúng **không phải bộ lọc**, nên không phủ lên footage quay thật được.
+Giao diện có danh sách đủ 99 style (mở **Xem cả 99 style…** dưới khung chọn style): ● là có preset, ○ là cần làm thành phim riêng.
+
+Muốn làm một phim theo style ○ (ví dụ *Paper-cut Lightbox*, *Ukiyo-e*, *Impasto*), hãy nhờ Claude:
+*"làm phim style Paper-cut Lightbox về chủ đề …"*. Claude sẽ dùng skill **Lemo-Opuscar** để dựng phim riêng ngoài engine này.
+Phim đó có quy trình, thời lượng và tỉ lệ khung hình riêng, không qua GATE 1/2 của engine.
+
+### Giấy phép
+
+Preset do dự án tự viết, phỏng theo ý tưởng hình ảnh. Không chép văn bản đặc tả, mã demo hay hình ảnh của thư viện.
+Video bạn làm ra thuộc về bạn và dùng thương mại được. Chi tiết và cách ghi công (không bắt buộc): [docs/STYLES-CREDITS.md](docs/STYLES-CREDITS.md).

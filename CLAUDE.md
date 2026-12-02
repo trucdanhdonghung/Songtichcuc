@@ -149,9 +149,14 @@ Nêu ngắn: đã làm gì, file nằm đâu, giả định đã dùng, 1 bướ
 6. **GATE 2** — chủ kênh xem preview và duyệt.
 7. Render **final** 1080×1920 + QC → tải MP4 từ Artifacts.
 
+### Style video
+- Mặc định `cinematic-doc` (đúng nhận diện mục 4). 16 style khác phỏng theo thư viện Lemo-Opuscar là **ngoại lệ có chủ đích**, chỉ dùng khi chủ kênh chọn cho từng video (`storyboard.json` → `style`). Lời kết thương hiệu giữ nguyên.
+- Danh sách + gợi ý: `npm run ngam -- styles`; README mục 10. Ghi công: `docs/STYLES-CREDITS.md`.
+- Không chép STYLE.md, mã demo hay hình ảnh của Lemo-Opuscar vào repo. Style ○ (không có preset) → làm phim riêng bằng skill Lemo-Opuscar.
+
 ### Quy tắc cho Claude khi làm việc với engine
 - **Không bao giờ** tạo/sửa file trong `content/approved/` hay chạy `ngam approve` thay chủ kênh. Duyệt là việc của con người.
 - Không bịa nguồn/giấy phép asset. Chỉ ghi metadata do API (Pexels) trả về hoặc do chủ kênh cung cấp.
 - Không tuyên bố đã có giọng đọc thật khi QC ghi `mock_voice: true`.
 - Không commit video render, footage tải về, API key. Secrets chỉ nằm trong GitHub Secrets.
-- Sau khi sửa engine: `npm run typecheck && npm test && npm run selftest`.
+- Sau khi sửa engine: `npm run typecheck && npm test && npm run selftest`; sửa style → thêm `npm run styles:gallery`.

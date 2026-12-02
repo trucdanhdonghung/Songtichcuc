@@ -103,6 +103,7 @@ const storyboard = (texts: string[]): Storyboard => ({
   voice: {provider: 'mock', voice: 'banmai', speed: 0},
   music: {track: null},
   grade: {preset: 'warm-muted', grain: 0.05, vignette: 0.4},
+  style: 'cinematic-doc',
   outro: {duration_seconds: 4.5, message: 'M', tagline: 'T'},
   scenes: texts.map((t, i) => ({
     id: `s0${i + 1}`,
@@ -172,6 +173,18 @@ describe('timeline', () => {
       () => buildTimeline({storyboard: storyboard(texts), manifest: manifest(6, 2.5), voice: voice([6, 6, 6, 6, 6, 6]), music: null}),
       /footage chỉ dài/,
     );
+  });
+  it('style được ghi vào timeline; style cắt thẳng đổi crossfade → cut, giữ dip-to-black', () => {
+    const sb = storyboard(texts);
+    sb.scenes[3].transition = 'dip-to-black';
+    const plain = buildTimeline({storyboard: sb, manifest: manifest(6, 20), voice: voice([6, 6, 6, 6, 6, 6]), music: null});
+    assert.equal(plain.style, 'cinematic-doc');
+    assert.ok(plain.scenes.some((s) => s.transitionIn === 'crossfade'));
+    const news = buildTimeline({storyboard: {...sb, style: 'newsreel'}, manifest: manifest(6, 20), voice: voice([6, 6, 6, 6, 6, 6]), music: null});
+    assert.equal(news.style, 'newsreel');
+    assert.ok(news.scenes.every((s) => s.transitionIn !== 'crossfade'));
+    assert.equal(news.scenes[3].transitionIn, 'dip-to-black');
+    assert.notEqual(timelineHash(plain), timelineHash(news));
   });
   it('thiếu asset hoặc lời đọc → lỗi rõ ràng', () => {
     const m = manifest(6, 20);

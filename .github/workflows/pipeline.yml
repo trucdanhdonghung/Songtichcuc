@@ -18,6 +18,7 @@ on:
           - assets-placeholder
           - assets-add
           - assets-check
+          - set-style
           - approve-gate1
           - approve-gate2
           - index
@@ -34,7 +35,7 @@ on:
         required: false
         type: string
       value:
-        description: "assets-choose: provider_id · assets-add: đường dẫn file trong repo · approve-gate2: ID lần render preview"
+        description: "assets-choose: provider_id · assets-add: đường dẫn file trong repo · approve-gate2: ID lần render preview · set-style: id style"
         required: false
         type: string
       license:
@@ -94,6 +95,7 @@ jobs:
             assets-placeholder) ngam assets:placeholder "$VIDEO_ID" ;;
             assets-add)         ngam assets:add "$VIDEO_ID" "$SCENE" "$VALUE" --license "$LICENSE" ${AUTHOR:+--author "$AUTHOR"} ${NOTE:+--notes "$NOTE"} ;;
             assets-check)       ngam assets:check "$VIDEO_ID" ;;
+            set-style)          ngam style "$VIDEO_ID" "$VALUE" ;;
             # Người bấm nút duyệt trên giao diện = tài khoản GitHub kích hoạt workflow này.
             approve-gate1)      ngam approve "$VIDEO_ID" --gate 1 --by "$APPROVER" ${NOTE:+--note "$NOTE"} ;;
             approve-gate2)      ngam approve "$VIDEO_ID" --gate 2 --by "$APPROVER" ${NOTE:+--note "$NOTE"} ${VALUE:+--run "$VALUE"} ;;

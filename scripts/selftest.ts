@@ -6,13 +6,15 @@
  *
  * - Chỉ chạy được với ID engine-selftest; KHÔNG ghi file duyệt, KHÔNG đụng video thật.
  * - Bỏ qua cổng duyệt là có chủ đích vì đây là bài kiểm thử kỹ thuật; video không dùng để đăng.
- * Dùng: npm run selftest -- [--mode preview|final|both]
+ * Dùng: npm run selftest -- [--mode preview|final|both] [--style <id>] [--keep]
  */
 import {existsSync} from 'node:fs';
 import {copyFile, mkdir, rm} from 'node:fs/promises';
 import path from 'node:path';
 import {placeholderAssets} from './assets/manager';
+import {writeJson} from './lib/io';
 import {ROOT, videoPaths} from './lib/paths';
+import {isStyleId} from '../src/styles/presets';
 import {buildStoryboard} from './pipeline/storyboard';
 import {renderVideo} from './render';
 import type {RenderMode} from './qc';
@@ -24,6 +26,8 @@ const main = async () => {
   const which = arg > 0 ? process.argv[arg + 1] : 'preview';
   const modes: RenderMode[] = which === 'both' ? ['preview', 'final'] : [which as RenderMode];
   if (!modes.every((m) => m === 'preview' || m === 'final')) throw new Error('--mode: preview | final | both');
+  const si = process.argv.indexOf('--style');
+  const style = si > 0 ? process.argv[si + 1] : undefined;
 
   const p = videoPaths(ID);
   if (existsSync(p.approval)) throw new Error('engine-selftest không được có file duyệt');
@@ -38,7 +42,12 @@ const main = async () => {
   let failed = false;
   try {
     console.log('▶ Storyboard + footage giữ chỗ');
-    await buildStoryboard(ID, {pillar: 5});
+    const sb = await buildStoryboard(ID, {pillar: 5});
+    if (style) {
+      if (!isStyleId(style)) throw new Error(`Style không tồn tại: ${style}`);
+      await writeJson(p.storyboard, {...sb, style});
+      console.log(`  style: ${style}`);
+    }
     await placeholderAssets(ID);
     for (const mode of modes) {
       const {report, out} = await renderVideo(ID, {

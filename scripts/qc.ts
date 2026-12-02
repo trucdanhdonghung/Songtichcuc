@@ -3,6 +3,7 @@ import {mkdir, rm, stat} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {renderStill, selectComposition} from '@remotion/renderer';
+import {SUBTITLE_DECORATION_PX, getStyle} from '../src/styles/presets';
 import {SAFE_ZONE, SUBTITLE, VIDEO} from '../src/styles/tokens';
 import type {Timeline} from '../src/types';
 import {ffprobe, parseRate, run} from './lib/ffmpeg';
@@ -80,7 +81,8 @@ export const checkSubtitleSafeZone = async (
   const dir = path.join(os.tmpdir(), `qc-subs-${timeline.videoId}-${Date.now()}`);
   await mkdir(dir, {recursive: true});
   const bad: string[] = [];
-  const maxTextHeight = SUBTITLE.maxLines * SUBTITLE.fontSize * SUBTITLE.lineHeight * scale + 12;
+  const decoration = SUBTITLE_DECORATION_PX[getStyle(timeline.style).subtitle];
+  const maxTextHeight = (SUBTITLE.maxLines * SUBTITLE.fontSize * SUBTITLE.lineHeight + decoration) * scale + 12;
   const zone = {
     left: SAFE_ZONE.left * scale - 2,
     right: (timeline.width - SAFE_ZONE.right) * scale + 2,

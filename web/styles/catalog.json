@@ -1,0 +1,1592 @@
+{
+  "source": "Lemo-Opuscar by Lemomo (LemoLab) — https://github.com/lemomo-ai/lemo-opuscar — code & data: MIT",
+  "note": "support=preset: chọn được cho video Reels của engine. support=film-rieng: style dựng hình hoàn toàn bằng code (vẽ, 3D, shader, ảnh sinh), không áp lên footage được — làm thành phim riêng bằng skill Lemo-Opuscar.",
+  "total": 99,
+  "presets": 16,
+  "styles": [
+    {
+      "slug": "archive-lighttable",
+      "en": "Archive Light Table",
+      "cn": "档案看片台",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Brand history",
+        "Archive stories",
+        "Museums"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/archive-lighttable"
+    },
+    {
+      "slug": "art-deco",
+      "en": "Art Deco",
+      "cn": "装饰艺术",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Luxury & hospitality",
+        "Galas",
+        "Invitations"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/art-deco"
+    },
+    {
+      "slug": "ascii-crt",
+      "en": "CRT ASCII Terminal",
+      "cn": "CRT 字符终端",
+      "group": "Film & Tape",
+      "group_vi": "Phim nhựa – băng từ",
+      "uses": [
+        "Developer tools",
+        "Sci-fi",
+        "Tech brands"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/ascii-crt"
+    },
+    {
+      "slug": "assembly-line-diagram",
+      "en": "Assembly-Line Diagram",
+      "cn": "流水线图解",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "How a process works",
+        "Biology and medicine",
+        "Supply chains and pipelines"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/assembly-line-diagram"
+    },
+    {
+      "slug": "backrooms",
+      "en": "Liminal Found Footage",
+      "cn": "后室录像带",
+      "group": "Film & Tape",
+      "group_vi": "Phim nhựa – băng từ",
+      "uses": [
+        "Horror",
+        "Mystery & ARG",
+        "Game teasers"
+      ],
+      "preset": "camcorder-tape",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/backrooms"
+    },
+    {
+      "slug": "bauhaus-shapes",
+      "en": "Bauhaus Shapes",
+      "cn": "包豪斯几何",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Finance and economics explainers",
+        "Mechanisms and principles",
+        "Titles and chapter cards"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/bauhaus-shapes"
+    },
+    {
+      "slug": "blueprint",
+      "en": "Blueprint",
+      "cn": "工程蓝图",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Engineering",
+        "Hardware launches",
+        "Tech explainers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/blueprint"
+    },
+    {
+      "slug": "brick-toy",
+      "en": "Brick Toy",
+      "cn": "积木玩具",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Toys & kids",
+        "Product builds",
+        "Space"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/brick-toy"
+    },
+    {
+      "slug": "briefing-board",
+      "en": "Engineering Briefing Board",
+      "cn": "工程简报板",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Engineering",
+        "Option comparisons",
+        "Briefings"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/briefing-board"
+    },
+    {
+      "slug": "caption-news",
+      "en": "Caption News",
+      "cn": "字幕新闻",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "Social news",
+        "Report explainers",
+        "Data shorts"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/caption-news"
+    },
+    {
+      "slug": "cel-anime-80s",
+      "en": "80s Cel Anime",
+      "cn": "80 年代赛璐璐动画",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Music videos",
+        "Game trailers",
+        "Nostalgia"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/cel-anime-80s"
+    },
+    {
+      "slug": "chalkboard",
+      "en": "Chalkboard",
+      "cn": "黑板粉笔",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Word origins",
+        "Myth-busting",
+        "Lessons"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/chalkboard"
+    },
+    {
+      "slug": "circuit-board",
+      "en": "Circuit Board",
+      "cn": "电路板",
+      "group": "Light & Lines",
+      "group_vi": "Ánh sáng – đường nét",
+      "uses": [
+        "Energy",
+        "Supply chains",
+        "Devices"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/circuit-board"
+    },
+    {
+      "slug": "city-symphony",
+      "en": "City Symphony",
+      "cn": "城市交响曲",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "City films",
+        "Music montages",
+        "Openers"
+      ],
+      "preset": "city-symphony",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/city-symphony"
+    },
+    {
+      "slug": "colored-pencil",
+      "en": "Colored-Pencil Science Illustration",
+      "cn": "彩铅科普插画",
+      "group": "Painting & Illustration",
+      "group_vi": "Hội họa – minh họa",
+      "uses": [
+        "Natural-science cutaways",
+        "Picture-book explainers",
+        "Hidden structures and processes"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/colored-pencil"
+    },
+    {
+      "slug": "comic-history",
+      "en": "Comic History Cartoon",
+      "cn": "搞笑历史卡通",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Territorial changes in history",
+        "Light explainers on geopolitics",
+        "Market share and turf-war stories"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/comic-history"
+    },
+    {
+      "slug": "countdown",
+      "en": "Live Countdown Split-screen",
+      "cn": "实时倒计时分屏",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "Launches",
+        "Countdowns",
+        "Live events"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/countdown"
+    },
+    {
+      "slug": "crayon-book",
+      "en": "Crayon Picture Book",
+      "cn": "蜡笔儿童绘本",
+      "group": "Painting & Illustration",
+      "group_vi": "Hội họa – minh họa",
+      "uses": [
+        "Picture books",
+        "Bedtime stories",
+        "Kids' learning"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/crayon-book"
+    },
+    {
+      "slug": "crayon-world",
+      "en": "Crayon World 3D",
+      "cn": "蜡笔立体世界",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Short stories",
+        "Tributes",
+        "Journeys"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": "2nd1st",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/crayon-world"
+    },
+    {
+      "slug": "dark-documentary",
+      "en": "Radar Sweep Documentary",
+      "cn": "雷达扫描纪录片",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "History of science and engineering",
+        "Archaeology, sites and reconstructions",
+        "Astronomy, deep space and survey"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/dark-documentary"
+    },
+    {
+      "slug": "dark-keynote",
+      "en": "Dark Tech Keynote",
+      "cn": "暗色科技发布",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "Product launches",
+        "SaaS",
+        "Keynotes"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/dark-keynote"
+    },
+    {
+      "slug": "data-physical",
+      "en": "Data Physicalization",
+      "cn": "数据实物化",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "Annual reports",
+        "Investor decks",
+        "Energy data"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/data-physical"
+    },
+    {
+      "slug": "dataviz",
+      "en": "Data Storytelling",
+      "cn": "数据叙事",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "Data journalism",
+        "Reports",
+        "Climate & science"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/dataviz"
+    },
+    {
+      "slug": "desktop-flythrough",
+      "en": "Tabletop App Flythrough",
+      "cn": "桌面卡片穿梭",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "App explainers",
+        "Workflows",
+        "Products"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/desktop-flythrough"
+    },
+    {
+      "slug": "double-exposure",
+      "en": "Double Exposure",
+      "cn": "双重曝光",
+      "group": "Film & Tape",
+      "group_vi": "Phim nhựa – băng từ",
+      "uses": [
+        "Brand and city films",
+        "Documentary and series openings",
+        "Music video intros"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/double-exposure"
+    },
+    {
+      "slug": "engraving",
+      "en": "Copperplate Engraving",
+      "cn": "铜版画",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Museum labels",
+        "Science explainers",
+        "Brand heritage"
+      ],
+      "preset": "engraving",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/engraving"
+    },
+    {
+      "slug": "firefly-pointillism",
+      "en": "Firefly Pointillism",
+      "cn": "萤火光点",
+      "group": "Light & Lines",
+      "group_vi": "Ánh sáng – đường nét",
+      "uses": [
+        "Picture-book stories",
+        "Many becoming one",
+        "Night and nature lyric"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/firefly-pointillism"
+    },
+    {
+      "slug": "flat-space-explainer",
+      "en": "Scale Zoom Explainer",
+      "cn": "扁平尺度漫游",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Science explainers",
+        "Scale and size",
+        "Classroom"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/flat-space-explainer"
+    },
+    {
+      "slug": "flow-field",
+      "en": "Flow-field Wind Lines",
+      "cn": "流场风线",
+      "group": "Light & Lines",
+      "group_vi": "Ánh sáng – đường nét",
+      "uses": [
+        "Storms, monsoons and other weather",
+        "Ocean currents and river floods",
+        "Any flow measured against a threshold"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/flow-field"
+    },
+    {
+      "slug": "game-show",
+      "en": "Rhythm Game Show",
+      "cn": "节奏综艺",
+      "group": "Games",
+      "group_vi": "Trò chơi điện tử",
+      "uses": [
+        "Tech timelines",
+        "Year in review",
+        "Variety shows"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/game-show"
+    },
+    {
+      "slug": "gilded-illumination",
+      "en": "Gilded Illumination",
+      "cn": "金箔彩绘",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Fables and picture-book stories",
+        "Holiday and festival shorts",
+        "Brand and origin stories"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/gilded-illumination"
+    },
+    {
+      "slug": "glass-product",
+      "en": "Glass Product Render",
+      "cn": "玻璃质感产品",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Product launches",
+        "Consumer tech",
+        "Beauty"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/glass-product"
+    },
+    {
+      "slug": "halftone-dossier",
+      "en": "Halftone Dossier",
+      "cn": "网点档案",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Humour",
+        "Pet content",
+        "Social shorts"
+      ],
+      "preset": "halftone-dossier",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/halftone-dossier"
+    },
+    {
+      "slug": "hardcore-info",
+      "en": "Line-Art Cutaway",
+      "cn": "线稿剖面图解",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Hardware explainers",
+        "Product engineering",
+        "Science education"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/hardcore-info"
+    },
+    {
+      "slug": "hd-2d",
+      "en": "2.5D Pixel Art",
+      "cn": "2.5D 像素",
+      "group": "Games",
+      "group_vi": "Trò chơi điện tử",
+      "uses": [
+        "Game trailers",
+        "Fantasy",
+        "Story films"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/hd-2d"
+    },
+    {
+      "slug": "hologram-hud",
+      "en": "Sci-fi Hologram HUD",
+      "cn": "科幻全息界面",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "Spec walkthroughs",
+        "Launch videos",
+        "Trade shows"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/hologram-hud"
+    },
+    {
+      "slug": "impasto",
+      "en": "Impasto Oil Painting",
+      "cn": "油画厚涂",
+      "group": "Painting & Illustration",
+      "group_vi": "Hội họa – minh họa",
+      "uses": [
+        "Music videos",
+        "Art & culture",
+        "Emotional ads"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/impasto"
+    },
+    {
+      "slug": "ink-wash",
+      "en": "Chinese Ink Wash",
+      "cn": "中国水墨",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Wuxia",
+        "Cultural brands",
+        "Poetry"
+      ],
+      "preset": "ink-wash",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/ink-wash"
+    },
+    {
+      "slug": "instruction-manual",
+      "en": "Instruction Manual Art",
+      "cn": "说明书插画",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Assembly and set-up guides",
+        "Safety instructions",
+        "Product onboarding"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/instruction-manual"
+    },
+    {
+      "slug": "ipad-sketch",
+      "en": "Tablet Sketch Explainer",
+      "cn": "平板速写讲解",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Food & drink explainers",
+        "Craft and how-to",
+        "Lifestyle science"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/ipad-sketch"
+    },
+    {
+      "slug": "iso-infographic",
+      "en": "Isometric Infographic",
+      "cn": "等距信息图",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Process explainers",
+        "Supply chains",
+        "Annual reports"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/iso-infographic"
+    },
+    {
+      "slug": "isometric-picture-book",
+      "en": "Isometric People Scene",
+      "cn": "等距小人场景",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Everyday rules",
+        "Queues",
+        "Comparisons"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/isometric-picture-book"
+    },
+    {
+      "slug": "kino-montage",
+      "en": "Constructivist Montage",
+      "cn": "构成主义蒙太奇",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "Industry histories",
+        "Milestones",
+        "Collective effort"
+      ],
+      "preset": "kino-montage",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/kino-montage"
+    },
+    {
+      "slug": "lidar-survey",
+      "en": "LiDAR Survey",
+      "cn": "点云测绘",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Heritage",
+        "Environment",
+        "Site surveys"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/lidar-survey"
+    },
+    {
+      "slug": "living-screencast",
+      "en": "Mascot Screencast",
+      "cn": "像素小人录屏",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "Product tutorials",
+        "Feature launches",
+        "Onboarding"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/living-screencast"
+    },
+    {
+      "slug": "lowpoly-island",
+      "en": "Low-poly Isometric Island",
+      "cn": "低多边形等距",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Game trailers",
+        "World building",
+        "Calm content"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/lowpoly-island"
+    },
+    {
+      "slug": "manga-panels",
+      "en": "Manga Panels",
+      "cn": "黑白漫画分格",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Music videos",
+        "Product launches",
+        "Anime openings"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/manga-panels"
+    },
+    {
+      "slug": "map-explainer",
+      "en": "3D Map Explainer",
+      "cn": "立体地图解说",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "News and geopolitics",
+        "Energy, trade and shipping",
+        "Rivers, borders and terrain"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/map-explainer"
+    },
+    {
+      "slug": "marker-paper",
+      "en": "Marker on Paper",
+      "cn": "马克笔白纸速写",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Worked problems",
+        "Science explainers",
+        "Lessons"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/marker-paper"
+    },
+    {
+      "slug": "memphis-diorama",
+      "en": "Memphis Diorama",
+      "cn": "孟菲斯微缩景观",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Web heroes",
+        "Ambient loops",
+        "Seasons"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": "EianLu",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/memphis-diorama"
+    },
+    {
+      "slug": "microgame",
+      "en": "Microgame Frenzy",
+      "cn": "微游戏快闪",
+      "group": "Games",
+      "group_vi": "Trò chơi điện tử",
+      "uses": [
+        "Game trailers",
+        "Onboarding",
+        "Social shorts"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/microgame"
+    },
+    {
+      "slug": "microscope",
+      "en": "Under the Microscope",
+      "cn": "显微镜下",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Biomedicine",
+        "Materials science",
+        "Skincare science"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/microscope"
+    },
+    {
+      "slug": "midcentury-toon",
+      "en": "Mid-century Cartoon",
+      "cn": "50s 扁平卡通",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Set-up guides",
+        "Help centres",
+        "How-to"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/midcentury-toon"
+    },
+    {
+      "slug": "neon-tubes",
+      "en": "Neon Tubes",
+      "cn": "霓虹灯管",
+      "group": "Light & Lines",
+      "group_vi": "Ánh sáng – đường nét",
+      "uses": [
+        "Shop openings and mascot stories",
+        "Nightlife and city-pop music videos",
+        "City and festival night idents"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/neon-tubes"
+    },
+    {
+      "slug": "news-package",
+      "en": "Broadcast News Package",
+      "cn": "电视新闻包装",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "News round-ups",
+        "Bulletins",
+        "Market updates"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/news-package"
+    },
+    {
+      "slug": "newsreel",
+      "en": "1920s Newsreel",
+      "cn": "1920s 新闻影片",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "History stories",
+        "Fads & eras",
+        "Anniversaries"
+      ],
+      "preset": "newsreel",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/newsreel"
+    },
+    {
+      "slug": "one-bit-dither",
+      "en": "1-bit Dither",
+      "cn": "1-bit 点阵",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "History told through a chain of media",
+        "Printing, scanning and signals",
+        "Night scenes and space"
+      ],
+      "preset": "one-bit-dither",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/one-bit-dither"
+    },
+    {
+      "slug": "one-line",
+      "en": "One-line Drawing",
+      "cn": "一笔画",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Brand stories",
+        "Life milestones",
+        "Minimal ads"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/one-line"
+    },
+    {
+      "slug": "oscilloscope-math",
+      "en": "Oscilloscope Math",
+      "cn": "示波器数学",
+      "group": "Light & Lines",
+      "group_vi": "Ánh sáng – đường nét",
+      "uses": [
+        "Maths and physics lessons",
+        "Signals and electronics",
+        "Science explainers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/oscilloscope-math"
+    },
+    {
+      "slug": "paper-lantern",
+      "en": "Paper-cut Lightbox",
+      "cn": "纸雕灯影",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Journeys and travel",
+        "Farewells and anniversaries",
+        "Places and their stories"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/paper-lantern"
+    },
+    {
+      "slug": "paper-popup",
+      "en": "Paper Pop-up Book",
+      "cn": "纸片立体书",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "Children's books",
+        "Game trailers",
+        "Story films"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/paper-popup"
+    },
+    {
+      "slug": "papercut-red",
+      "en": "Red Paper-cut",
+      "cn": "红色窗花剪纸",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Lunar New Year",
+        "Festive greetings",
+        "Folk tales"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/papercut-red"
+    },
+    {
+      "slug": "pen-plotter",
+      "en": "Pen Plotter",
+      "cn": "笔式绘图仪",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Maps and terrain",
+        "Measurements and records",
+        "Generative and data drawings"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pen-plotter"
+    },
+    {
+      "slug": "pictogram-motion",
+      "en": "Pictogram Motion",
+      "cn": "象形运动图形",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Public services and city stories",
+        "Brand and event identity films",
+        "Explainers told through signs and objects"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pictogram-motion"
+    },
+    {
+      "slug": "pip-simulation",
+      "en": "Blob Simulation",
+      "cn": "小人模拟实验",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "Evolution and natural selection",
+        "Game theory and agent-based models",
+        "Epidemics, queues and markets"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pip-simulation"
+    },
+    {
+      "slug": "pixel-rpg",
+      "en": "16-bit Pixel RPG",
+      "cn": "16-bit 像素 RPG",
+      "group": "Games",
+      "group_vi": "Trò chơi điện tử",
+      "uses": [
+        "Game trailers",
+        "Recaps",
+        "Nostalgia"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pixel-rpg"
+    },
+    {
+      "slug": "pop-art",
+      "en": "Pop Art",
+      "cn": "波普艺术",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Everyday-object explainers",
+        "Brand and product posters",
+        "Small data stories"
+      ],
+      "preset": "pop-art",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pop-art"
+    },
+    {
+      "slug": "precise-mechanism",
+      "en": "Color-Coded Mechanism",
+      "cn": "分色机械图解",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "How machines work",
+        "Product and engineering explainers",
+        "Science teaching"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/precise-mechanism"
+    },
+    {
+      "slug": "printed-long-take",
+      "en": "Scratchboard Long Take",
+      "cn": "刮版画长镜头",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Journeys",
+        "Wildlife",
+        "Landscapes"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/printed-long-take"
+    },
+    {
+      "slug": "risograph",
+      "en": "Risograph Print",
+      "cn": "孔版印刷",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Indie brands",
+        "Zines",
+        "Lifestyle"
+      ],
+      "preset": "risograph",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/risograph"
+    },
+    {
+      "slug": "rubber-hose",
+      "en": "1930s Rubber Hose Cartoon",
+      "cn": "1930s 橡皮管卡通",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Food & drink",
+        "Retro ads",
+        "Kids"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/rubber-hose"
+    },
+    {
+      "slug": "satellite-briefing",
+      "en": "Satellite Briefing",
+      "cn": "卫星简报",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Climate",
+        "News explainers",
+        "Geography"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/satellite-briefing"
+    },
+    {
+      "slug": "scifi-toon",
+      "en": "Sci-Fi Sitcom Toon",
+      "cn": "科幻情景喜剧卡通",
+      "group": "Cartoons",
+      "group_vi": "Hoạt hình",
+      "uses": [
+        "Comedy",
+        "Tech brands",
+        "Social shorts"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/scifi-toon"
+    },
+    {
+      "slug": "scratch-film",
+      "en": "Scratch Film",
+      "cn": "胶片直刻",
+      "group": "Film & Tape",
+      "group_vi": "Phim nhựa – băng từ",
+      "uses": [
+        "Things that happen in the dark",
+        "One mark to a whole system",
+        "Small adventures told in light and shadow"
+      ],
+      "preset": "scratch-film",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/scratch-film"
+    },
+    {
+      "slug": "security-xray",
+      "en": "Security X-ray",
+      "cn": "安检 X 光",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Airport and customs screening",
+        "Parcel and cargo inspection",
+        "Product internals"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/security-xray"
+    },
+    {
+      "slug": "shadow-puppet",
+      "en": "Shadow Puppetry",
+      "cn": "皮影戏",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Myths & folklore",
+        "Heritage",
+        "Festivals"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/shadow-puppet"
+    },
+    {
+      "slug": "silent-film",
+      "en": "1920s Silent Film",
+      "cn": "1920s 默片",
+      "group": "Film & Tape",
+      "group_vi": "Phim nhựa – băng từ",
+      "uses": [
+        "Comedy",
+        "Retro brands",
+        "Silent storytelling"
+      ],
+      "preset": "silent-film",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/silent-film"
+    },
+    {
+      "slug": "silhouette-rhythm",
+      "en": "Silhouette Rhythm",
+      "cn": "剪影律动",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Music videos",
+        "Sports and team films",
+        "Nature and festival openers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/silhouette-rhythm"
+    },
+    {
+      "slug": "silkscreen-poster",
+      "en": "Silkscreen Travel Poster",
+      "cn": "丝印旅行海报",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Destination guides",
+        "Tourism",
+        "Event posters"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/silkscreen-poster"
+    },
+    {
+      "slug": "sketchnote",
+      "en": "Sketchnote",
+      "cn": "视觉笔记",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Lecture notes",
+        "Science explainers",
+        "One-page summaries"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/sketchnote"
+    },
+    {
+      "slug": "spreadsheet",
+      "en": "Spreadsheet Film",
+      "cn": "表格动画",
+      "group": "Screens & Interfaces",
+      "group_vi": "Màn hình – giao diện",
+      "uses": [
+        "Data literacy",
+        "Finance & costs",
+        "Analytics explainers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/spreadsheet"
+    },
+    {
+      "slug": "spy-titles",
+      "en": "60s Spy Title Sequence",
+      "cn": "60s 间谍片头",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Title sequences",
+        "Event openers",
+        "Trailers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/spy-titles"
+    },
+    {
+      "slug": "stained-glass",
+      "en": "Stained Glass",
+      "cn": "彩色玻璃窗",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Legends",
+        "Heritage",
+        "Holiday stories"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/stained-glass"
+    },
+    {
+      "slug": "stick-explainer",
+      "en": "Stick-figure Explainer",
+      "cn": "火柴人讲解",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Science explainers",
+        "Networks & social ideas",
+        "Data comparisons"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/stick-explainer"
+    },
+    {
+      "slug": "swiss-motion",
+      "en": "Swiss Motion Graphics",
+      "cn": "瑞士动态排版",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Brand identity",
+        "Events",
+        "Design education"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/swiss-motion"
+    },
+    {
+      "slug": "teardown",
+      "en": "Exploded Teardown",
+      "cn": "产品拆解",
+      "group": "Line Diagrams",
+      "group_vi": "Sơ đồ nét",
+      "uses": [
+        "Hardware launches",
+        "Product pages",
+        "Spec explainers"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/teardown"
+    },
+    {
+      "slug": "telestrator",
+      "en": "Sports Telestrator",
+      "cn": "体育战术板",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "Sports analysis",
+        "Match recaps",
+        "Coaching"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/telestrator"
+    },
+    {
+      "slug": "text-flash-cuts",
+      "en": "Text Flash Cuts",
+      "cn": "文字闪切",
+      "group": "Graphic & Type",
+      "group_vi": "Đồ họa – chữ",
+      "uses": [
+        "Suspense & drama trailers",
+        "Title sequences",
+        "Manifesto films"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/text-flash-cuts"
+    },
+    {
+      "slug": "thermal-camera",
+      "en": "Thermal Camera",
+      "cn": "热成像",
+      "group": "Instruments & Evidence",
+      "group_vi": "Thiết bị – chứng cứ",
+      "uses": [
+        "Building and energy inspection",
+        "Wildlife at night",
+        "Machines and electrics"
+      ],
+      "preset": "thermal-camera",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/thermal-camera"
+    },
+    {
+      "slug": "tilt-shift",
+      "en": "Tilt-Shift Miniature",
+      "cn": "移轴微缩",
+      "group": "3D & Miniature",
+      "group_vi": "3D – mô hình",
+      "uses": [
+        "City promos",
+        "Real estate",
+        "Transport"
+      ],
+      "preset": "tilt-shift",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/tilt-shift"
+    },
+    {
+      "slug": "transit-map",
+      "en": "Transit Map",
+      "cn": "地铁线路图",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "Transport",
+        "Growth over time",
+        "Networks"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/transit-map"
+    },
+    {
+      "slug": "ukiyoe",
+      "en": "Ukiyo-e",
+      "cn": "浮世绘",
+      "group": "Traditional Crafts",
+      "group_vi": "Thủ công truyền thống",
+      "uses": [
+        "Travel",
+        "Japanese culture",
+        "Poetry"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/ukiyoe"
+    },
+    {
+      "slug": "urban-sketch",
+      "en": "Urban Sketch · Pen & Wash",
+      "cn": "钢笔淡彩",
+      "group": "Painting & Illustration",
+      "group_vi": "Hội họa – minh họa",
+      "uses": [
+        "City & travel",
+        "Architecture",
+        "Lifestyle brands"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/urban-sketch"
+    },
+    {
+      "slug": "vintage-collage",
+      "en": "Vintage Engraving Collage",
+      "cn": "复古版画拼贴",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "The history of an object",
+        "Magazine-style explainers on ideas and society",
+        "Archive and collecting stories"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/vintage-collage"
+    },
+    {
+      "slug": "visual-investigation",
+      "en": "Visual Investigation",
+      "cn": "视觉调查",
+      "group": "Edit & Documentary",
+      "group_vi": "Dựng phim tư liệu",
+      "uses": [
+        "Reconstructions",
+        "Fact-checks",
+        "Incident reports"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/visual-investigation"
+    },
+    {
+      "slug": "watercolor",
+      "en": "Watercolor Brush",
+      "cn": "水彩笔刷",
+      "group": "Painting & Illustration",
+      "group_vi": "Hội họa – minh họa",
+      "uses": [
+        "Nature documentary",
+        "Travel",
+        "Science explainers"
+      ],
+      "preset": "watercolor",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/watercolor"
+    },
+    {
+      "slug": "white-model",
+      "en": "Projection-Mapped Model",
+      "cn": "白模投影",
+      "group": "Data & Maps",
+      "group_vi": "Dữ liệu – bản đồ",
+      "uses": [
+        "Urban planning",
+        "Exhibitions",
+        "City data"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/white-model"
+    },
+    {
+      "slug": "whiteboard",
+      "en": "Whiteboard Explainer",
+      "cn": "白板讲解",
+      "group": "Sketch & Board",
+      "group_vi": "Phác thảo – bảng",
+      "uses": [
+        "Explainers",
+        "Online courses",
+        "Science"
+      ],
+      "preset": null,
+      "support": "film-rieng",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/whiteboard"
+    },
+    {
+      "slug": "woodcut",
+      "en": "Woodcut Print",
+      "cn": "木刻版画",
+      "group": "Print & Printmaking",
+      "group_vi": "In ấn – đồ họa in",
+      "uses": [
+        "Folk tales",
+        "Craft brands",
+        "Book trailers"
+      ],
+      "preset": "woodcut",
+      "support": "preset",
+      "contributor": null,
+      "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/woodcut"
+    }
+  ]
+}
