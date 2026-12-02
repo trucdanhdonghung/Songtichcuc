@@ -32,3 +32,5 @@ jobs:
           path: web
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# (đăng ký lại workflow)

@@ -113,3 +113,5 @@ jobs:
           git commit -m "pipeline: ${ACTION} ${VIDEO_ID:-$POST}"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
           exit 1
+
+# (đăng ký lại workflow)

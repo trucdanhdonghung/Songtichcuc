@@ -32,3 +32,5 @@ jobs:
         run: npm run check:secrets
       - name: Kiểm tra cú pháp workflows
         run: pip install -q actionlint-py && actionlint -color .github/workflows/*.yml
+
+# (đăng ký lại workflow)

@@ -47,3 +47,5 @@ jobs:
             out/*.mp4
             reports/selftest/
           retention-days: 7
+
+# (đăng ký lại workflow)
