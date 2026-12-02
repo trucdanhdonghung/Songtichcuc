@@ -17,6 +17,7 @@
     "grain": 0.05,
     "vignette": 0.42
   },
+  "style": "cinematic-doc",
   "outro": {
     "duration_seconds": 4.5,
     "message": "Hiểu chuyện đời – Hiểu chuyện mình – Sống tốt hơn.",
@@ -205,6 +206,5 @@
         }
       }
     }
-  ],
-  "style": "cinematic-doc"
+  ]
 }

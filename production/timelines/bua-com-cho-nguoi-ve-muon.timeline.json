@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "videoId": "bua-com-cho-nguoi-ve-muon",
+  "title": "Bữa cơm chờ một người về muộn",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 1755,
+  "scenes": [
+    {
+      "id": "s01",
+      "startFrame": 0,
+      "durationInFrames": 197,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s01.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "push-in",
+      "transitionIn": "cut",
+      "transitionFrames": 0
+    },
+    {
+      "id": "s02",
+      "startFrame": 197,
+      "durationInFrames": 186,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s02.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "pan-right",
+      "transitionIn": "crossfade",
+      "transitionFrames": 18
+    },
+    {
+      "id": "s03",
+      "startFrame": 383,
+      "durationInFrames": 215,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s03.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "parallax",
+      "transitionIn": "crossfade",
+      "transitionFrames": 18
+    },
+    {
+      "id": "s04",
+      "startFrame": 598,
+      "durationInFrames": 271,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s04.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "pull-out",
+      "transitionIn": "crossfade",
+      "transitionFrames": 18
+    },
+    {
+      "id": "s05",
+      "startFrame": 869,
+      "durationInFrames": 174,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s05.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "pan-left",
+      "transitionIn": "crossfade",
+      "transitionFrames": 18
+    },
+    {
+      "id": "s06",
+      "startFrame": 1043,
+      "durationInFrames": 279,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s06.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 1,
+        "placeholder": true
+      },
+      "camera": "push-in",
+      "transitionIn": "crossfade",
+      "transitionFrames": 18
+    },
+    {
+      "id": "s07",
+      "startFrame": 1322,
+      "durationInFrames": 433,
+      "asset": {
+        "src": "footage/bua-com-cho-nguoi-ve-muon/s07.placeholder.mp4",
+        "type": "video",
+        "trimStartSeconds": 0,
+        "playbackRate": 0.927,
+        "placeholder": true
+      },
+      "camera": "pull-out",
+      "transitionIn": "dip-to-black",
+      "transitionFrames": 20
+    }
+  ],
+  "voice": [
+    {
+      "sceneId": "s01",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s01.mock.mp3",
+      "startFrame": 23,
+      "durationInFrames": 157
+    },
+    {
+      "sceneId": "s02",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s02.mock.mp3",
+      "startFrame": 205,
+      "durationInFrames": 161
+    },
+    {
+      "sceneId": "s03",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s03.mock.mp3",
+      "startFrame": 391,
+      "durationInFrames": 190
+    },
+    {
+      "sceneId": "s04",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s04.mock.mp3",
+      "startFrame": 606,
+      "durationInFrames": 246
+    },
+    {
+      "sceneId": "s05",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s05.mock.mp3",
+      "startFrame": 877,
+      "durationInFrames": 149
+    },
+    {
+      "sceneId": "s06",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s06.mock.mp3",
+      "startFrame": 1051,
+      "durationInFrames": 254
+    },
+    {
+      "sceneId": "s07",
+      "src": "voice/bua-com-cho-nguoi-ve-muon/s07.mock.mp3",
+      "startFrame": 1330,
+      "durationInFrames": 260
+    }
+  ],
+  "voiceProvider": "mock",
+  "subtitles": [
+    {
+      "text": "Có những tối,",
+      "startFrame": 23,
+      "endFrame": 63
+    },
+    {
+      "text": "mâm cơm dọn sẵn từ lâu\nmà chưa ai động đũa.",
+      "startFrame": 63,
+      "endFrame": 191
+    },
+    {
+      "text": "Người ngồi chờ không gọi,\nkhông trách.",
+      "startFrame": 205,
+      "endFrame": 291
+    },
+    {
+      "text": "Chỉ lặng lẽ nhìn ra cửa.",
+      "startFrame": 291,
+      "endFrame": 377
+    },
+    {
+      "text": "Hồi trẻ,\nmình thấy cảnh ấy thật phiền.",
+      "startFrame": 391,
+      "endFrame": 486
+    },
+    {
+      "text": "Về muộn một chút\nthì có sao đâu.",
+      "startFrame": 486,
+      "endFrame": 592
+    },
+    {
+      "text": "Đến khi có một mái nhà,\ncó người để chờ,",
+      "startFrame": 606,
+      "endFrame": 718
+    },
+    {
+      "text": "mình mới hiểu.",
+      "startFrame": 718,
+      "endFrame": 760
+    },
+    {
+      "text": "Người ta chờ đâu phải\nvì bữa cơm.",
+      "startFrame": 760,
+      "endFrame": 863
+    },
+    {
+      "text": "Người ta chờ\nđể biết người mình thương",
+      "startFrame": 877,
+      "endFrame": 961
+    },
+    {
+      "text": "đã về tới nhà bình an.",
+      "startFrame": 961,
+      "endFrame": 1037
+    },
+    {
+      "text": "Không cần điều gì lớn lao.",
+      "startFrame": 1051,
+      "endFrame": 1122
+    },
+    {
+      "text": "Một tin nhắn báo về muộn.",
+      "startFrame": 1122,
+      "endFrame": 1193
+    },
+    {
+      "text": "Một câu \"con về rồi đây\"\nkhi bước qua cửa.",
+      "startFrame": 1193,
+      "endFrame": 1316
+    },
+    {
+      "text": "Có người chờ mình về ăn cơm",
+      "startFrame": 1330,
+      "endFrame": 1404
+    },
+    {
+      "text": "là một loại hạnh phúc.",
+      "startFrame": 1404,
+      "endFrame": 1460
+    },
+    {
+      "text": "Đừng để sự bận rộn",
+      "startFrame": 1460,
+      "endFrame": 1516
+    },
+    {
+      "text": "làm mình quên\ntrân trọng điều đó.",
+      "startFrame": 1516,
+      "endFrame": 1601
+    }
+  ],
+  "music": {
+    "src": "music/generated/ambient-pad-01.mp3",
+    "volume": 0.34,
+    "duckedVolume": 0.13
+  },
+  "outro": {
+    "startFrame": 1620,
+    "durationInFrames": 135,
+    "brandName": "Ngẫm chuyện đời – chuyện mình",
+    "message": "Hiểu chuyện đời – Hiểu chuyện mình – Sống tốt hơn.",
+    "tagline": "Đọc để suy ngẫm. Hiểu để trưởng thành. Sống để yêu thương."
+  },
+  "grade": {
+    "preset": "warm-muted",
+    "grain": 0.05,
+    "vignette": 0.42
+  },
+  "style": "cinematic-doc"
+}

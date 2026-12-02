@@ -1,0 +1,50 @@
+{
+  "video_id": "bua-com-cho-nguoi-ve-muon",
+  "provider": "mock",
+  "voice": "banmai",
+  "speed": 0,
+  "scenes": {
+    "s01": {
+      "text_hash": "f4b061c9cb43f847",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s01.mock.mp3",
+      "duration_seconds": 5.216,
+      "mock": true
+    },
+    "s02": {
+      "text_hash": "ce1d9ed94cf31fd8",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s02.mock.mp3",
+      "duration_seconds": 5.344,
+      "mock": true
+    },
+    "s03": {
+      "text_hash": "bf3defcb13dac5c2",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s03.mock.mp3",
+      "duration_seconds": 6.311,
+      "mock": true
+    },
+    "s04": {
+      "text_hash": "275395d85a31d77d",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s04.mock.mp3",
+      "duration_seconds": 8.174,
+      "mock": true
+    },
+    "s05": {
+      "text_hash": "e3dc50e0e8d10aec",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s05.mock.mp3",
+      "duration_seconds": 4.966,
+      "mock": true
+    },
+    "s06": {
+      "text_hash": "99f03888bb8114e2",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s06.mock.mp3",
+      "duration_seconds": 8.447,
+      "mock": true
+    },
+    "s07": {
+      "text_hash": "db059c15e3702a0e",
+      "file": "voice/bua-com-cho-nguoi-ve-muon/s07.mock.mp3",
+      "duration_seconds": 8.642,
+      "mock": true
+    }
+  }
+}
