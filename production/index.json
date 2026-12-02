@@ -8,16 +8,16 @@
       "id": "bua-com-cho-nguoi-ve-muon",
       "title": "Bữa cơm chờ một người về muộn",
       "post": "content/posts/2026-12-05_bai-viet_bua-com-cho-nguoi-ve-muon.md",
-      "stage": "Chờ GATE 1",
-      "next_step": "Duyệt lời đọc + storyboard + asset (GATE 1)",
+      "stage": "Đã duyệt GATE 1",
+      "next_step": "Render preview",
       "scenes": 7,
       "narration_seconds_estimate": 47.1,
       "video_seconds_estimate": 58.1,
       "narration_syllables": 124,
-      "gate1": "missing",
+      "gate1": "approved",
       "gate2": "missing",
       "approved_by": {
-        "gate1": null,
+        "gate1": "trucdanhdonghung",
         "gate2": null
       },
       "assets": {
